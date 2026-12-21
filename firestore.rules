@@ -1,0 +1,74 @@
+rules_version = '2';
+// Règles de sécurité de MYC. Tout est refusé par défaut ;
+// chaque chemin ouvre uniquement ce qui est nécessaire.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function verified() {
+      return signedIn() && (request.auth.token.email_verified == true
+        || request.auth.token.firebase.sign_in_provider == 'google.com');
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function small() { return request.resource.size() < 200000; }
+
+    // Espace privé de chaque personne : personne d'autre, pas même l'administratrice.
+    match /data/users/{uid}/{key} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && small();
+    }
+
+    // Administratrices : créées à la main dans la console. Lecture de sa propre fiche seulement.
+    match /admins/{uid} {
+      allow read: if isMe(uid);
+      allow write: if false;
+    }
+
+    // Prénom affiché aux autres membres.
+    match /names/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40;
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    // Profil public de l'espace amis (pseudo, bio, amis, clé publique).
+    match /pub/{uid} {
+      allow read: if verified();
+      allow create, update: if isMe(uid) && verified()
+        && request.resource.data.keys().hasOnly(['h', 'b', 'f', 'k', 'at'])
+        && request.resource.data.h is string && request.resource.data.h.size() <= 24
+        && request.resource.data.b is string && request.resource.data.b.size() <= 80
+        && request.resource.data.f is list && request.resource.data.f.size() <= 500;
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    // Messages : toujours chiffrés de bout en bout (champ c), jamais en clair.
+    match /dm/{uid}/m/{mid} {
+      allow read: if (verified() && (isMe(uid) || resource.data.to == request.auth.uid)) || isAdmin();
+      allow create: if isMe(uid) && verified()
+        && request.resource.data.keys().hasOnly(['to', 'c', 'iv', 'at'])
+        && request.resource.data.to is string && request.resource.data.to != uid
+        && request.resource.data.c is string && request.resource.data.c.size() <= 6000
+        && request.resource.data.iv is string && request.resource.data.iv.size() <= 32
+        && exists(/databases/$(database)/documents/pub/$(request.resource.data.to));
+      allow update: if false;
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    // Signalements : lus par leur auteur et par l'administratrice.
+    match /reps/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create, update: if (isMe(uid) && verified() && small()) || isAdmin();
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

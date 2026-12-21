@@ -1,0 +1,48 @@
+<div id="auth" hidden>
+ <div class="au-card">
+  <div class="au-logo" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="64" height="64"></div>
+  <h1>MYC</h1>
+  <p class="au-sub">Apprendre, créer et prendre soin de soi, un peu chaque jour.</p>
+
+  <form id="fIn" data-v="in" hidden novalidate>
+   <label for="inE">E-mail</label><input id="inE" type="email" autocomplete="email" required>
+   <label for="inP">Mot de passe</label><input id="inP" type="password" autocomplete="current-password" required>
+   <button class="au-main" type="submit">Se connecter</button>
+   <button class="au-g" type="button" data-google="in">Continuer avec Google</button>
+   <p class="au-links"><button type="button" data-go="reset">Mot de passe oublié ?</button> · <button type="button" data-go="up">Créer un compte</button></p>
+    <button class="au-local" type="button" data-local>Continuer sans compte</button>
+   <p class="au-hint">Sans compte, tout reste sur ce téléphone. Tu pourras te connecter plus tard pour retrouver tes amis et synchroniser.</p>
+  </form>
+
+  <form id="fUp" data-v="up" hidden novalidate>
+   <label for="upN">Prénom</label><input id="upN" autocomplete="given-name" maxlength="40" required>
+   <label for="upE">E-mail</label><input id="upE" type="email" autocomplete="email" required>
+   <label for="upP">Mot de passe</label><input id="upP" type="password" autocomplete="new-password" minlength="10" required aria-describedby="upHint">
+   <p class="au-hint" id="upHint">10 caractères minimum, avec une majuscule, une minuscule et un chiffre.</p>
+   <label for="upP2">Confirmer le mot de passe</label><input id="upP2" type="password" autocomplete="new-password" required>
+   <label class="au-chk"><input type="checkbox" id="upAge"> <span>J’ai 15 ans ou plus.</span></label>
+   <label class="au-chk"><input type="checkbox" id="upOk"> <span>J’accepte les <a href="legal.html#cgu" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="legal.html#conf" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+   <button class="au-main" type="submit">Créer mon compte</button>
+   <button class="au-g" type="button" data-google="up">S’inscrire avec Google</button>
+   <p class="au-links"><button type="button" data-go="in">J’ai déjà un compte</button></p>
+  </form>
+
+  <form id="fRe" data-v="reset" hidden novalidate>
+   <p>Entre ton e-mail : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+   <label for="reE">E-mail</label><input id="reE" type="email" autocomplete="email" required>
+   <button class="au-main" type="submit">Envoyer le lien</button>
+   <p class="au-links"><button type="button" data-go="in">Retour</button></p>
+  </form>
+
+  <div data-v="verify" hidden>
+   <p>Un e-mail de confirmation a été envoyé à <b id="veMail"></b>. Clique sur le lien qu’il contient, puis reviens ici.</p>
+   <button class="au-main" type="button" id="veDone">J’ai confirmé mon e-mail</button>
+   <p class="au-links"><button type="button" id="veAgain">Renvoyer l’e-mail</button> · <button type="button" id="veOut">Changer de compte</button></p>
+  </div>
+
+  <div data-v="cfg" hidden><p>MYC n’est pas encore configurée : renseigne les clés Firebase dans <code>config.js</code> (voir le README).</p></div>
+
+  <p id="auMsg" role="alert" aria-live="assertive"></p>
+  <p class="au-legal"><a href="legal.html" target="_blank" rel="noopener">Informations légales</a></p>
+ </div>
+</div>

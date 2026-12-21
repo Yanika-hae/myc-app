@@ -1,0 +1,27 @@
+/* écran de connexion */
+#auth{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 50% at 50% 0%,#3c096c,#000 70%);color:#fff;overflow-y:auto;display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 32px}
+#auth[hidden]{display:none}
+.au-card{width:100%;max-width:400px;margin:auto 0}
+.au-logo img{border-radius:20px;display:block;margin:0 auto 8px}
+#auth h1{font:700 40px/1 "Playfair Display",Georgia,serif;text-align:center;margin:0}
+.au-sub{text-align:center;color:#cdbfd8;margin:8px 0 24px}
+#auth form,#auth [data-v]{display:flex;flex-direction:column;gap:6px}
+#auth form[hidden],#auth [data-v][hidden]{display:none}
+#auth label{font-size:14px;font-weight:700;margin-top:6px}
+#auth input[type=email],#auth input[type=password],#auth input:not([type]){font:16px "DM Sans",system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid #3a2c46;background:#140f18;color:#fff;min-height:48px}
+#auth input:focus-visible,#auth button:focus-visible,#auth a:focus-visible{outline:2px solid #e0aaff;outline-offset:2px}
+.au-main,.au-g{min-height:48px;border-radius:99px;font:700 16px "DM Sans",system-ui,sans-serif;cursor:pointer;margin-top:10px}
+.au-main{background:#9d4edd;color:#fff;border:0}
+.au-g{background:#fff;color:#111;border:0}
+#auth button:disabled{opacity:.6}
+.au-links{text-align:center;font-size:14px;color:#cdbfd8}
+.au-links button{background:none;border:0;color:#e0aaff;font:inherit;text-decoration:underline;cursor:pointer;min-height:40px}
+.au-hint{font-size:13px;color:#a99fb0;margin:0}
+.au-chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px!important}
+.au-chk input{width:20px;height:20px;accent-color:#9d4edd;flex:none;margin-top:2px}
+#auth a{color:#e0aaff}
+#auMsg{min-height:1.4em;color:#ff9db4;text-align:center;font-size:14px;margin:12px 0 0}
+#auMsg.ok{color:#b8f5c8}
+.au-legal{text-align:center;font-size:13px}
+
+.au-local{width:100%;margin-top:14px;min-height:48px;border-radius:14px;border:1px solid #ffffff40;background:transparent;color:#fff;font:inherit;font-weight:700}
