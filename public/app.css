@@ -852,6 +852,29 @@ body:has(#feed:not([hidden])) nav.tab a[aria-current=true] svg,body:has(#savoir:
 .intl input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff}
 .intl input:focus-visible+span{outline:2px solid var(--cyan)}
 .fq{overflow:visible!important}.fq .cvmenu{max-width:calc(100% - 20px)}
+.vhint,.swh,.swipe{display:none!important}
+/* v15 dessin animé */
+.mvp .cs{position:absolute;inset:0;overflow:hidden}
+.cs-sc{position:absolute;inset:0 -12% 0 -12%;width:124%;height:100%;opacity:0;transition:opacity 1.6s ease!important;transition-property:opacity!important}
+.cs-sc.on{opacity:1}
+.mvp .cs-sc{animation:cspan 26s ease-in-out infinite alternate!important;animation-name:cspan!important}
+@keyframes cspan{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.mvp .mv-m{left:var(--mx,50%)!important;transition:left 1.4s ease-in-out,transform .08s!important;transition-property:left,transform!important;width:52%!important;bottom:40px!important}
+.mvp .mv-m.flip .mv-face{transform:scaleX(-1)}
+.mvp .mv-m.flip .mv-mouth{left:58.9%!important}
+.mvp .mv-m.hop .mv-face{animation:cshop 1.4s ease-in-out!important;animation-name:cshop!important}
+@keyframes cshop{25%{translate:0 -14px}50%{translate:0 0}75%{translate:0 -7px}}
+.mvp.mvon .mv-m:not(.hop) .mv-face{animation:csbob 2.6s ease-in-out infinite!important;animation-name:csbob!important}
+@keyframes csbob{50%{translate:0 -4px}}
+.mvp .cp{position:absolute;inset:0;pointer-events:none}
+.mvp .pp{position:absolute;bottom:150px;width:24%;filter:drop-shadow(2px 3px 0 #1a0b2633);animation:csin 1.2s ease-out both,csfl 4s 1.2s ease-in-out infinite!important;animation-name:csin,csfl!important}
+@keyframes csin{from{opacity:0;transform:translateY(18px) scale(.9)}}
+@keyframes csfl{50%{transform:translateY(-6px) rotate(-3deg)}}
+.mvp .mv-sp{display:none}
+@media (prefers-reduced-motion:reduce){.mvp .cs-sc,.mvp .pp,.mvp .mv-m .mv-face{animation:none!important}}
+.kfc{flex-wrap:wrap;margin-top:6px}
+.kfc button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+#thList [hidden]{display:none!important}
 
 /* écran de connexion */
 #auth{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 50% at 50% 0%,#3c096c,#000 70%);color:#fff;overflow-y:auto;display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 32px}

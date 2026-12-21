@@ -861,6 +861,29 @@ body:has(#feed:not([hidden])) nav.tab a[aria-current=true] svg,body:has(#savoir:
 .intl input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff}
 .intl input:focus-visible+span{outline:2px solid var(--cyan)}
 .fq{overflow:visible!important}.fq .cvmenu{max-width:calc(100% - 20px)}
+.vhint,.swh,.swipe{display:none!important}
+/* v15 dessin animé */
+.mvp .cs{position:absolute;inset:0;overflow:hidden}
+.cs-sc{position:absolute;inset:0 -12% 0 -12%;width:124%;height:100%;opacity:0;transition:opacity 1.6s ease!important;transition-property:opacity!important}
+.cs-sc.on{opacity:1}
+.mvp .cs-sc{animation:cspan 26s ease-in-out infinite alternate!important;animation-name:cspan!important}
+@keyframes cspan{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.mvp .mv-m{left:var(--mx,50%)!important;transition:left 1.4s ease-in-out,transform .08s!important;transition-property:left,transform!important;width:52%!important;bottom:40px!important}
+.mvp .mv-m.flip .mv-face{transform:scaleX(-1)}
+.mvp .mv-m.flip .mv-mouth{left:58.9%!important}
+.mvp .mv-m.hop .mv-face{animation:cshop 1.4s ease-in-out!important;animation-name:cshop!important}
+@keyframes cshop{25%{translate:0 -14px}50%{translate:0 0}75%{translate:0 -7px}}
+.mvp.mvon .mv-m:not(.hop) .mv-face{animation:csbob 2.6s ease-in-out infinite!important;animation-name:csbob!important}
+@keyframes csbob{50%{translate:0 -4px}}
+.mvp .cp{position:absolute;inset:0;pointer-events:none}
+.mvp .pp{position:absolute;bottom:150px;width:24%;filter:drop-shadow(2px 3px 0 #1a0b2633);animation:csin 1.2s ease-out both,csfl 4s 1.2s ease-in-out infinite!important;animation-name:csin,csfl!important}
+@keyframes csin{from{opacity:0;transform:translateY(18px) scale(.9)}}
+@keyframes csfl{50%{transform:translateY(-6px) rotate(-3deg)}}
+.mvp .mv-sp{display:none}
+@media (prefers-reduced-motion:reduce){.mvp .cs-sc,.mvp .pp,.mvp .mv-m .mv-face{animation:none!important}}
+.kfc{flex-wrap:wrap;margin-top:6px}
+.kfc button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+#thList [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1166,7 +1189,7 @@ const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=new Date();const TK=dkey(today);
 const dayNum=Math.floor(new Date(today.getFullYear(),today.getMonth(),today.getDate())/864e5);
 const VIEWS=['feed','savoir','routine','impro','studio','profil'];var MORE=null;
-const SAY={feed:"Fais défiler : une idée à la fois.",routine:"Bonjour ! Version minimale si c'est un jour de flemme.",impro:"Respire 4 secondes… et lance-toi.",studio:"Une idée filmée vaut mieux que dix idées notées.",profil:"Élégante, posée, sûre d'elle. C'est toi."};
+const SAY={feed:"Une idée à la fois.",routine:"Bonjour ! Version minimale si c'est un jour de flemme.",impro:"Respire 4 secondes… et lance-toi.",studio:"Une idée filmée vaut mieux que dix idées notées.",profil:"Élégante, posée, sûre d'elle. C'est toi."};
 
 /* ---- stockage ---- */
 let items={},db=null,base='';
@@ -1219,7 +1242,7 @@ function slideHTML(s,n){if(s.k==='explain')return xpHTML(s,n);if(s.k==='reel')re
   <button class="${fav?'on':''}" data-fav="${n}" aria-pressed="${fav}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z"/></svg>Favori</button>
   <button class="${dn?'done':''}" data-done="${n}" aria-pressed="${dn}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Fait</button>
   <button data-sheet="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Fiche</button>
- </div>${n===0?'<div class="swipe">Fais défiler ↑</div>':''}</article>`}
+ </div></article>`}
 function appendSlides(arr){const lo=$('loader');const start=SL.length;SL.push(...arr);lo.insertAdjacentHTML('beforebegin',arr.map((s,i)=>slideHTML(s,start+i)).join(''))}
 function buildFeed(){SL=[];$('feed').innerHTML='<div class="loader" id="loader">Chargement de nouvelles idées…</div>';
  const fresh=Object.entries(items).filter(([k])=>k.startsWith('g-')).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6).map(([k,v])=>ideaSlide(k,v));
@@ -2028,7 +2051,7 @@ xpHTML=function(s,n){const fav=!!items['f-'+s.id],[c1,c2]=XPAL[n%XPAL.length];re
  <div class="xsc" aria-hidden="true"><div class="bgx"></div><div class="kw">${esc(s.t)}</div>${xLayers()}</div>
  <div class="rbar">${s.lines.map((_,i)=>`<i class="${i?'':'a'}"></i>`).join('')}</div>
  <span class="scn" aria-hidden="true">1 / ${s.lines.length}</span>
- <div class="txt" style="width:100%"><span class="chip">▶ Vidéo 1 min · ${esc(s.sub)}</span><h3 class="xt">${esc(s.t)}</h3><div class="rl xcap">${reelWords(s.lines[0])}</div><button class="replay" data-replay>↻ Revoir</button></div>
+ <div class="txt" style="width:100%"><span class="chip">${esc(s.sub)}</span><h3 class="xt">${esc(s.t)}</h3><div class="rl xcap">${reelWords(s.lines[0])}</div><button class="replay" data-replay>↻ Revoir</button></div>
  <div class="rail">${STAV()}
   <button class="${fav?'on':''}" data-fav="${n}" aria-pressed="${fav}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z"/></svg>Favori</button>
   <button data-sheet="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Fiche</button>
@@ -2286,7 +2309,7 @@ const TUTO=[
 LAB.tuto='Tuto';
 const tutoSlide=(t,i)=>({id:'tu'+i,k:'explain',tuto:1,t:t[1],sub:t[0],lines:[`${t[1]} : le tuto en 1 minute.`,...t[2]],base:t[2].join(' · ')});
 const _sb=staticBatch;staticBatch=function(r){const a=_sb(r),rnd=seeded(dayNum*3+r*131),pk=[...TUTO.keys()].sort(()=>rnd()-.5).slice(0,4);pk.forEach((ix,j)=>a.splice(1+j*5,0,tutoSlide(TUTO[ix],ix)));return a};
-{const _xp=xpHTML;xpHTML=function(s,n){const h=_xp(s,n);return s.tuto?h.replace('▶ Vidéo 1 min ·','▶ Tuto ·'):h}}
+{const _xp=xpHTML;xpHTML=function(s,n){const h=_xp(s,n);return s.tuto?h.replace('<span class="chip">','<span class="chip">▶ Tuto · '):h}}
 
 /* --- Robert Greene : tous les conseils, lus pour s'en protéger --- */
 const RG={
@@ -3463,7 +3486,7 @@ const CATP={'Langue des signes':'hand','Cuisine':'bowl','Bien manger':'plate','D
 function picFor(txt,cat){const m=PICK.find(([r])=>r.test(txt));return PIC[m?m[1]:(CATP[cat]||'talk')]}
 const pSVG=k=>`<svg viewBox="0 0 200 200" aria-hidden="true">${k}</svg>`;
 function tutHTML(cat,title,steps){const N=steps.length;
- return `<div class="tut"><div class="tsc" data-tsc>${[`<section class="tst t0"><div class="tpic">${pSVG(PIC[CATP[cat]]||PIC.talk)}</div><p class="tcov">${N} étapes illustrées<br><span>Glisse → pour commencer</span></p></section>`,...steps.map((st,i)=>`<section class="tst"><div class="tpic"><b class="tno">${i+1}</b>${pSVG(picFor(st,cat))}</div><p><span class="tstep">Étape ${i+1}/${N}</span>${esc(st)}</p></section>`)].join('')}</div>
+ return `<div class="tut"><div class="tsc" data-tsc>${[`<section class="tst t0"><div class="tpic">${pSVG(PIC[CATP[cat]]||PIC.talk)}</div><p class="tcov">${N} étapes illustrées</p></section>`,...steps.map((st,i)=>`<section class="tst"><div class="tpic"><b class="tno">${i+1}</b>${pSVG(picFor(st,cat))}</div><p><span class="tstep">Étape ${i+1}/${N}</span>${esc(st)}</p></section>`)].join('')}</div>
  <div class="tdots" aria-hidden="true">${[...Array(N+1)].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`}
 GR.tuto2=['#000','#000'];LAB.tuto2='Tuto';
 const _sb11=staticBatch;staticBatch=function(r){return _sb11(r).map(x=>{if(!x||!x.tuto)return x;const T=TUTO.find(t=>t[1]===x.t);if(!T)return x;
@@ -3695,7 +3718,7 @@ function tsSVG(spec){let o='';spec.split(';').forEach(tok=>{const a=tok.trim().s
  return `<svg viewBox="0 0 200 200" aria-hidden="true">${o}</svg>`}
 /* tutos : image précise par étape */
 const _tut13=tutHTML;tutHTML=function(cat,title,steps){const S=TS[title];if(!S)return _tut13(cat,title,steps);const N=steps.length;
- return `<div class="tut"><div class="tsc" data-tsc>${[`<section class="tst t0"><div class="tpic">${pSVG(PIC[CATP[cat]]||PIC.talk)}</div><p class="tcov">${N} étapes illustrées<br><span>Glisse → pour commencer</span></p></section>`,...steps.map((st,i)=>`<section class="tst"><div class="tpic"><b class="tno">${i+1}</b>${S[i]?tsSVG(S[i]):pSVG(picFor(st,cat))}</div><p><span class="tstep">Étape ${i+1}/${N}</span>${esc(st)}</p></section>`)].join('')}</div>
+ return `<div class="tut"><div class="tsc" data-tsc>${[`<section class="tst t0"><div class="tpic">${pSVG(PIC[CATP[cat]]||PIC.talk)}</div><p class="tcov">${N} étapes illustrées</p></section>`,...steps.map((st,i)=>`<section class="tst"><div class="tpic"><b class="tno">${i+1}</b>${S[i]?tsSVG(S[i]):pSVG(picFor(st,cat))}</div><p><span class="tstep">Étape ${i+1}/${N}</span>${esc(st)}</p></section>`)].join('')}</div>
  <div class="tdots" aria-hidden="true">${[...Array(N+1)].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`};
 
 /* --- routine (« Mon tempo ») différente chaque jour --- */
@@ -3714,7 +3737,7 @@ const TPM={lever:[["Lever à heure fixe + eau","1 min"],["Lit fait + eau","1 min
 /* --- messages de MYC : nouveaux chaque jour --- */
 const SAYS={
  routine:["Bonjour ! Nouveau tempo aujourd’hui, on y va ?","Coucou ! Ton tempo du jour est prêt.","Un pas après l’autre : commence par l’eau.","Aujourd’hui, on vise juste 3 cases. Le reste est bonus.","Petite forme ? La version mini compte aussi.","Le matin donne le ton. On le règle ensemble ?","Nouvelle journée, nouveau tempo. Je suis là.","Pas besoin d’être parfaite·t, juste régulière·ier.","Tu te lèves, tu bois, tu brilles.","Ton futur toi te remercie déjà."],
- feed:["Fais défiler : une idée à la fois.","Une notion par jour, ça fait 365 par an.","Glisse ← → dans les vidéos pour avancer.","Un tuto testé vaut dix tutos vus.","Garde ce qui t’inspire dans tes favoris."],
+ feed:["Une notion par jour, ça fait 365 par an.","Un tuto testé vaut dix tutos vus.","Garde ce qui t’inspire dans tes favoris."],
  impro:["Respire 4 secondes… et lance-toi.","60 secondes, zéro préparation : c’est parti.","Ta première phrase compte : vise simple.","Une erreur en impro ? On continue en souriant."],
  studio:["Une idée filmée vaut mieux que dix idées notées.","Aujourd’hui : une seule vidéo, bien faite.","L’accroche d’abord, le reste suit.","Publie, apprends, recommence."],
  profil:["Posée, sûre de toi. C’est toi.","Ta régularité est ta signature.","Regarde le chemin déjà fait.","Tu construis quelque chose de beau."]};
@@ -3723,7 +3746,7 @@ Object.keys(SAYS).forEach(k=>{const L=SAYS[k];const g=s=>s.replace(/parfaite·t/
 
 /* vidéos : fond qui change toutes les 2 étapes, en fondu lent ; indice de swipe */
 const _sw13=s9swap;s9swap=function(el){if(el&&el.classList.contains('reel')){const n=(+el.dataset.sw||0)+1;el.dataset.sw=n;if(n%2)return}_sw13(el)};
-(function(){const _s=slideHTML;slideHTML=function(s,n){const h=_s(s,n);return (s.k==='explain'||s.k==='reel')?h.replace('<div class="rbar">','<div class="vhint" aria-hidden="true">‹ glisse pour reculer · avancer ›</div><div class="rbar">'):h}})();
+(function(){const _s=slideHTML;slideHTML=function(s,n){const h=_s(s,n);return (s.k==='explain'||s.k==='reel')?h.replace('<div class="rbar">','<div class="rbar">'):h}})();
 try{buildFeed();renderRoutine()}catch(e){}
 
 // ===== v9 : profil « Fréquence » (pas de bannière, onde signature + table de mixage) =====
@@ -3766,7 +3789,7 @@ function mvBody(v){return `<div class="mvp" data-nv="${v[0]}"><div class="mv-sl"
 <span class="mv-sp s1" aria-hidden="true">✦</span><span class="mv-sp s2" aria-hidden="true">✧</span><span class="mv-sp s3" aria-hidden="true">✦</span>
 <div class="mv-bub" aria-live="polite"><b class="mv-cap">${esc(v[4][0])}</b></div><div class="mv-m"><div class="mv-face"></div><i class="mv-mouth"></i></div>
 <button class="mv-go" data-mvgo aria-label="Écouter MYC expliquer"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Écouter MYC</span></button>
-<div class="mv-bar"><i></i></div></div><p class="mv-by">${esc(v[3])} · ${esc(v[1])} · glisse ‹ › pour reculer ou avancer</p>`}
+<div class="mv-bar"><i></i></div></div><p class="mv-by">${esc(v[3])} · ${esc(v[1])}</p>`}
 {const _sh16=slideHTML;slideHTML=function(s,n){const h=_sh16(s,n);return s.k==='mycv'?h.replace('class="slide','class="slide mvsl'):h}}
 const MV16={a:null,cur:null,ctx:null,an:null,raf:0,used:0};
 function mvMeta(id){return NV.find(v=>v[0]===id)}
@@ -3780,7 +3803,7 @@ function mvPlay(p,from){const id=p.dataset.nv,v=mvMeta(id);if(!v)return;if(MV16.
  const ev=NENV[id]||'',cum=mvCum(v),tot=v[5].reduce((a,b)=>a+b,0);
  const cap=p.querySelector('.mv-cap'),bar=p.querySelector('.mv-bar i');let li=-1;cancelAnimationFrame(MV16.raf);
  const tick=()=>{if(MV16.cur!==p)return;const lv=A.paused?0:(+ev[Math.floor(A.currentTime*20)]||0)/9;
-  p.style.setProperty('--lv',lv.toFixed(2));const t=A.currentTime;let i=0;while(i<cum.length-1&&t>=cum[i+1])i++;if(i!==li){li=i;cap.textContent=v[4][i];cap.classList.remove('mvin');void cap.offsetWidth;cap.classList.add('mvin')}
+  p.style.setProperty('--lv',lv.toFixed(2));const t=A.currentTime;let i=0;while(i<cum.length-1&&t>=cum[i+1])i++;if(i!==li){li=i;cap.textContent=v[4][i];try{mvScene(p,i,v)}catch(e){}cap.classList.remove('mvin');void cap.offsetWidth;cap.classList.add('mvin')}
   bar.style.width=Math.min(100,t/tot*100)+'%';MV16.raf=requestAnimationFrame(tick)};tick()}
 function mvJump(p,d){const v=mvMeta(p.dataset.nv);if(!v)return;const A=MV16.a,cum=mvCum(v);let i=0;const t=(MV16.cur===p&&A)?A.currentTime:0;while(i<cum.length-1&&t>=cum[i+1])i++;i=Math.max(0,Math.min(cum.length-1,i+d));mvPlay(p,cum[i]+.01)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-mvgo]');if(!g)return;e.stopPropagation();const p=g.closest('.mvp'),sp=g.querySelector('span');if(MV16.cur===p&&MV16.a&&!MV16.a.paused){MV16.a.pause();p.classList.remove('mvon');sp.textContent='Reprendre'}else{sp.textContent='Pause';mvPlay(p)}},true);
@@ -3872,6 +3895,109 @@ function intsRead(id){return [...document.querySelectorAll('#'+id+' input:checke
   $('pfInts').addEventListener('change',()=>{save('me',{...me(),ints:intsRead('pfInts')});USED.clear();buildFeed()})}}
 wkPack().then(()=>{USED.clear();buildFeed()});
 window.__SL=()=>SL.map(s=>s.id);
+
+// ===== v15 : vidéos MYC façon dessin animé (un décor par phrase, MYC se déplace, objets) =====
+const CS22=(()=>{const S=[];
+ const sky=(a,b)=>`<defs><linearGradient id="g${S.length}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="440" fill="url(#g${S.length})"/>`;
+ // 0 studio
+ S.push(sky('#f6e8ff','#e3c8ff')+`<rect x="0" y="300" width="600" height="140" fill="#c9a6ef"/><rect x="40" y="60" width="120" height="110" rx="8" fill="#fff" stroke="#7b2cbf" stroke-width="5"/><path d="M100 60v110M40 115h120" stroke="#7b2cbf" stroke-width="4"/><circle cx="80" cy="95" r="14" fill="#ffd8a8"/><rect x="380" y="230" width="170" height="16" rx="6" fill="#7b2cbf"/><rect x="395" y="246" width="10" height="56" fill="#7b2cbf"/><rect x="525" y="246" width="10" height="56" fill="#7b2cbf"/><path d="M470 230v-60l-26-20" stroke="#5a2d82" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M424 150h44l-22-26z" fill="#ffd43b"/><rect x="230" y="40" width="90" height="60" rx="6" fill="#fff8" /><text x="275" y="78" font-size="24" text-anchor="middle" fill="#7b2cbf" font-weight="800">ON AIR</text>`);
+ // 1 ville
+ S.push(sky('#ffd6e8','#c5a3ff')+`<circle cx="470" cy="90" r="38" fill="#fff3bf"/>`+[...Array(9)].map((_,i)=>{const x=i*70-10,h=120+((i*53)%110);return `<rect x="${x}" y="${330-h}" width="62" height="${h}" fill="${i%2?'#7b5ea7':'#9c7ccf'}"/>`+[...Array(Math.floor(h/36))].map((_,j)=>`<rect x="${x+12}" y="${340-h+j*34}" width="12" height="16" fill="#ffe8a3"/><rect x="${x+36}" y="${340-h+j*34}" width="12" height="16" fill="#ffe8a3"/>`).join('')}).join('')+`<rect y="330" width="600" height="110" fill="#5c4a7a"/><path d="M0 385h600" stroke="#fff" stroke-width="5" stroke-dasharray="30 24"/>`);
+ // 2 nature
+ S.push(sky('#c5f6fa','#e6fcf5')+`<circle cx="120" cy="90" r="40" fill="#ffe066"/><path d="M0 300q150-110 300-20t300-40v200H0z" fill="#8ce99a"/><path d="M0 340q170-60 330 0t270-10v110H0z" fill="#51cf66"/>`+[60,200,470,540].map(x=>`<rect x="${x-6}" y="250" width="12" height="60" fill="#8d6e63"/><circle cx="${x}" cy="240" r="34" fill="#2f9e44"/>`).join('')+`<path d="M330 120q20-14 40 0q20-14 40 0" stroke="#495057" stroke-width="4" fill="none"/>`);
+ // 3 classe
+ S.push(sky('#fff4e6','#ffe8cc')+`<rect x="60" y="50" width="480" height="210" rx="10" fill="#2b8a3e" stroke="#8d6e63" stroke-width="12"/><text class="cs-kw" x="300" y="150" font-size="24" text-anchor="middle" fill="#fff" font-family="Comic Sans MS,Chalkboard,cursive"></text><path d="M120 210q40-20 80 0" stroke="#fff9" stroke-width="4" fill="none"/><rect y="320" width="600" height="120" fill="#d9a066"/><rect x="420" y="262" width="60" height="8" fill="#fff"/>`);
+ // 4 espace
+ S.push(sky('#1b1035','#3c096c')+[...Array(40)].map((_,i)=>`<circle cx="${(i*137)%600}" cy="${(i*71)%300}" r="${i%5?1.6:2.8}" fill="#fff" opacity=".85"/>`).join('')+`<circle cx="470" cy="110" r="52" fill="#ffa94d"/><ellipse cx="470" cy="110" rx="92" ry="18" fill="none" stroke="#ffd8a8" stroke-width="6"/><path d="M0 360q300-80 600 0v80H0z" fill="#9775fa"/><circle cx="120" cy="380" r="16" fill="#7048e8"/><circle cx="420" cy="400" r="10" fill="#7048e8"/>`);
+ // 5 plage
+ S.push(sky('#a5d8ff','#fff0f6')+`<circle cx="300" cy="200" r="60" fill="#ffd43b"/><rect y="230" width="600" height="80" fill="#4dabf7"/><path d="M0 250q30-8 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="#d0ebff" stroke-width="4" fill="none"/><path d="M0 300q300-40 600 0v140H0z" fill="#ffe8a3"/><path d="M510 300q-10-90 10-150" stroke="#8d6e63" stroke-width="12" fill="none"/><path d="M520 150q-50-10-80 20M520 150q50-14 70 20M520 150q-20-40-60-46M520 150q30-36 70-30" stroke="#2f9e44" stroke-width="12" fill="none" stroke-linecap="round"/>`);
+ return {n:S.length,svg:i=>`<svg class="cs-sc" data-i="${i}" viewBox="0 0 600 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${S[i]}</svg>`}})();
+const PROP22={
+ bulb:'<circle cx="50" cy="40" r="26" fill="#ffe066" stroke="#1a0b26" stroke-width="4"/><rect x="38" y="64" width="24" height="18" rx="4" fill="#adb5bd" stroke="#1a0b26" stroke-width="4"/><path d="M50 20v-10M22 30l-8-6M78 30l8-6" stroke="#1a0b26" stroke-width="4" stroke-linecap="round"/>',
+ book:'<path d="M10 25q20-10 40 0v60q-20-10-40 0z" fill="#9d4edd" stroke="#1a0b26" stroke-width="4"/><path d="M50 25q20-10 40 0v60q-20-10-40 0z" fill="#c77dff" stroke="#1a0b26" stroke-width="4"/>',
+ coin:'<ellipse cx="50" cy="70" rx="32" ry="12" fill="#fab005" stroke="#1a0b26" stroke-width="4"/><ellipse cx="50" cy="55" rx="32" ry="12" fill="#ffd43b" stroke="#1a0b26" stroke-width="4"/><ellipse cx="50" cy="40" rx="32" ry="12" fill="#ffe066" stroke="#1a0b26" stroke-width="4"/><text x="50" y="46" font-size="16" text-anchor="middle" font-weight="900" fill="#1a0b26">€</text>',
+ heart:'<path d="M50 85S12 60 12 36a19 19 0 0138-6 19 19 0 0138 6c0 24-38 49-38 49z" fill="#ff6b9a" stroke="#1a0b26" stroke-width="4"/>',
+ brain:'<path d="M50 20c-14-10-36 0-34 18-12 6-10 26 4 30 2 14 22 18 30 8 8 10 28 6 30-8 14-4 16-24 4-30 2-18-20-28-34-18z" fill="#ffc9de" stroke="#1a0b26" stroke-width="4"/><path d="M50 22v58M34 40q8 6 0 14M66 40q-8 6 0 14" stroke="#1a0b26" stroke-width="3" fill="none"/>',
+ chess:'<circle cx="50" cy="20" r="10" fill="#343a40"/><path d="M38 34h24l-4 30h-16z" fill="#343a40"/><rect x="28" y="66" width="44" height="12" rx="3" fill="#343a40"/><path d="M45 10l5-8 5 8" stroke="#343a40" stroke-width="4" fill="none"/>',
+ scale:'<path d="M50 14v66M26 80h48M20 30h60" stroke="#1a0b26" stroke-width="5" stroke-linecap="round"/><path d="M20 30l-12 26h24zM80 30l-12 26h24z" fill="#ffd43b" stroke="#1a0b26" stroke-width="4"/>',
+ chart:'<rect x="14" y="50" width="16" height="32" fill="#69db7c" stroke="#1a0b26" stroke-width="4"/><rect x="40" y="34" width="16" height="48" fill="#4dabf7" stroke="#1a0b26" stroke-width="4"/><rect x="66" y="16" width="16" height="66" fill="#9d4edd" stroke="#1a0b26" stroke-width="4"/>',
+ clock:'<circle cx="50" cy="48" r="32" fill="#fff" stroke="#1a0b26" stroke-width="5"/><path d="M50 30v20l14 8" stroke="#1a0b26" stroke-width="5" stroke-linecap="round" fill="none"/>',
+ star:'<path d="M50 10l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffd43b" stroke="#1a0b26" stroke-width="4"/>',
+ phone:'<rect x="30" y="10" width="40" height="76" rx="8" fill="#343a40" stroke="#1a0b26" stroke-width="4"/><rect x="36" y="20" width="28" height="50" rx="3" fill="#a5d8ff"/>',
+ leaf:'<path d="M20 80C20 30 60 14 86 14 86 50 60 80 20 80z" fill="#69db7c" stroke="#1a0b26" stroke-width="4"/><path d="M20 80L70 30" stroke="#1a0b26" stroke-width="3"/>'};
+const PT22={"Développement personnel":['star','clock','bulb','book'],"Intelligence émotionnelle":['heart','brain','leaf','star'],"Pouvoir & influence":['chess','brain','scale','bulb'],"Argent":['coin','chart','clock','bulb'],"Psychologie":['brain','bulb','book','heart'],"Philosophie":['book','leaf','bulb','star'],"Économie":['chart','coin','bulb','book'],"Droit":['scale','phone','book','bulb']};
+function mvStage(v){return `<div class="cs">${[...Array(CS22.n)].map((_,i)=>CS22.svg(i).replace('class="cs-sc"',i===2?'class="cs-sc on"':'class="cs-sc"')).join('')}</div><div class="cp" aria-hidden="true"></div>`}
+function mvScene(p,i,v){const id=p.dataset.nv;const n=CS22.n;let h=0;for(const c of id)h+=c.charCodeAt(0);const si=(h+Math.floor(i/2))%n;
+ p.querySelectorAll('.cs-sc').forEach(s=>s.classList.toggle('on',+s.dataset.i===si));
+ const kw=p.querySelector('.cs-sc[data-i="3"] .cs-kw');if(kw)kw.textContent=v[2].length>18?v[2].slice(0,17)+'…':v[2];
+ const pos=[50,26,72,40,62][i%5];const m=p.querySelector('.mv-m');const prev=parseFloat(m.style.getPropertyValue('--mx'))||50;m.style.setProperty('--mx',pos+'%');m.classList.toggle('flip',pos<prev);m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');
+ const ps=PT22[v[1]]||['bulb','book','star','heart'];const pr=ps[i%ps.length];const cp=p.querySelector('.cp');
+ cp.innerHTML=`<svg class="pp" viewBox="0 0 100 100" style="left:${pos>50?10:62}%">${PROP22[pr]}</svg>`;}
+{const _mb=mvBody;mvBody=function(v){return _mb(v).replace('<div class="mv-sl" aria-hidden="true"></div><div class="mv-tone" aria-hidden="true"></div>',mvStage(v))}}
+buildFeed();
+
+// ===== v16 : Savoir pour tous (15-99 ans) : matières, métiers, vie pratique + filtres =====
+const KG={
+ 'Matières':['Français & grammaire','Langues du monde','Mathématiques','Statistiques & probabilités','Physique','Physique quantique','Chimie','Biologie','Corps humain','Sciences','Astronomie','Histoire','Géographie','Philosophie','Économie','Sociologie','Psychologie','Littérature','Informatique & code','Écologie'],
+ 'Métiers & secteurs':['Entreprise & entrepreneuriat','Gestion & comptabilité','Marketing & vente','Management & RH','Droit','BTP & architecture','Industrie & énergie','Agriculture & alimentation','Transport & logistique','Médecine','Pharmacie','Santé','Éducation & enseignement','Tourisme & hôtellerie','Médias & communication','Défense & sécurité','État & administration','Cybersécurité','Technologie','IA','Crypto'],
+ 'Vie pratique':['Premiers secours','Maison & bricolage','Jardin & plantes','Cuisine','Famille & parentalité','Bien vieillir','Consommation & droits','Impôts & fiscalité','Argent','Animaux','Sport'],
+ 'Culture':['Art','Musique','Cinéma','Mode','Religions','Voyage','Amour','Courants politiques','International'],
+ 'Soi & mémoire':['Mémoire & méthodes','Développement personnel','Intelligence émotionnelle','Pouvoir & influence']};
+const KAGE={'Matières':['15-18','18-25'],'Métiers & secteurs':['18-25','26-59','60+'],'Vie pratique':['18-25','26-59','60+'],'Culture':['15-18','18-25','26-59','60+'],'Soi & mémoire':['15-18','18-25','26-59','60+']};
+const KEXTRA={'Premiers secours':['15-18'],'Sport':['15-18'],'Argent':['15-18'],'Bien vieillir':[],'Famille & parentalité':[],'Cuisine':['15-18']};
+const grpOf=s=>Object.keys(KG).find(g=>KG[g].includes(s))||'Culture';
+const agesOf=s=>[...new Set([...(KAGE[grpOf(s)]||[]),...(KEXTRA[s]||[])])];
+// cartes « Mémoire & méthodes » (écrites à la main, avec QCM)
+const MEMO=[
+['La répétition espacée','Revoir une notion juste avant de l’oublier : à J+1, J+3, J+7, J+21.','Tu revois tes cartes Savoir « Retenu » 1 jour, 3 jours puis 1 semaine après.','Revoir souvent, mais de plus en plus espacé.',['J+1','J+3','J+7','J+21']],
+['Le test actif','Se tester retient mieux que relire : le cerveau renforce ce qu’il doit aller chercher.','Après une carte, réponds au QCM sans regarder.','Se tester, c’est apprendre.',['Question','Réponse','Correction','Recommencer']],
+['La méthode Feynman','Expliquer une notion avec des mots simples, comme à un enfant de 12 ans.','Explique « l’inflation » à voix haute en 1 minute dans l’Impro.','Si tu ne peux pas l’expliquer simplement, tu ne l’as pas encore compris.',['Choisir','Expliquer simple','Repérer les trous','Simplifier']],
+['Le palais mental','Associer chaque idée à un lieu familier que l’on parcourt en pensée.','Les 5 étapes d’un tuto placées dans 5 pièces de ta maison.','Un lieu connu = un rangement pour la mémoire.',['Lieu connu','Parcours','Images fortes','Revisiter']],
+['La carte mentale','Une idée au centre, des branches courtes, des couleurs et des dessins.','Chaque carte Savoir est déjà une carte mentale.','Voir les liens aide à retenir.',['Centre','Branches','Mots-clés','Couleurs']],
+['La technique Pomodoro','25 minutes de concentration, 5 minutes de pause, une grande pause toutes les 4 sessions.','Un minuteur, un seul objectif, téléphone retourné.','Court et concentré bat long et dispersé.',['25 min','5 min pause','×4','Grande pause']],
+['L’effet de génération','On retient mieux ce qu’on produit soi-même que ce qu’on lit.','Écris ta propre définition avant de lire celle de la carte.','Produire avant de lire.',['Deviner','Écrire','Comparer','Corriger']],
+['L’apprentissage entrelacé','Mélanger les matières ou les types d’exercices au lieu de tout faire en bloc.','Alterne 3 cartes Droit, 3 cartes Histoire, 3 cartes Maths.','Le mélange force le cerveau à choisir.',['Mélanger','Alterner','Comparer','Choisir']],
+['Le sommeil et la mémoire','Pendant le sommeil, le cerveau trie et consolide ce qui a été appris dans la journée.','Revois tes cartes le soir, puis une minute au réveil.','Dormir fait partie de l’apprentissage.',['Apprendre','Dormir','Consolider','Revoir']],
+['Les moyens mnémotechniques','Phrases, acronymes ou rimes pour retenir une liste.','« Mais où est donc Ornicar ? » pour les conjonctions.','Une phrase drôle retient une liste.',['Acronyme','Phrase','Rime','Image']],
+['La courbe de l’oubli','Sans révision, on oublie une grande partie d’une nouvelle information en quelques jours (Ebbinghaus).','Une révision rapide le lendemain évite de tout réapprendre.','L’oubli est normal : on le combat en révisant.',['Apprendre','Oublier','Réviser','Retenir']],
+['L’attention unique','Le multitâche fait perdre du temps et de la mémoire.','Mode avion pendant 25 minutes de révision.','Une chose à la fois.',['Un objectif','Sans écran','Pause','Bilan']],
+['Le double codage','Associer un mot à une image retient mieux que le mot seul.','Dessine un petit croquis à côté de chaque définition.','Mot + image = deux chemins vers le souvenir.',['Mot','Image','Lien','Rappel']],
+['Apprendre en enseignant','Expliquer à quelqu’un d’autre oblige à organiser ses idées.','Raconte la carte du jour à une amie ou en story.','On apprend deux fois en enseignant.',['Préparer','Expliquer','Questions','Reformuler']],
+['La règle des 2 minutes de révision','Mieux vaut 2 minutes tous les jours que 2 heures une fois par mois.','2 cartes Savoir au réveil, 2 cartes avant de dormir.','La régularité bat l’intensité.',['Chaque jour','Court','Facile','Constant']],
+['Le rappel libre','Fermer ses notes et écrire tout ce dont on se souvient.','Après une vidéo MYC, note 3 idées sans revoir.','Le trou de mémoire montre quoi revoir.',['Fermer','Écrire','Vérifier','Compléter']],
+['Les flashcards','Une question au recto, la réponse au verso, triées selon la difficulté.','Le format « Flash » de Savoir.','Les cartes difficiles reviennent plus souvent.',['Recto','Verso','Trier','Revoir']],
+['La motivation par le pourquoi','On retient mieux quand on sait à quoi ça sert.','Avant une carte, demande-toi où tu l’utiliseras.','Un but donne du sens, le sens donne de la mémoire.',['Pourquoi','Où','Quand','Avec qui']],
+['Bouger pour apprendre','L’activité physique améliore l’attention et la mémoire.','10 minutes de marche avant de réviser.','Le corps aide la tête.',['Bouger','Respirer','Réviser','Pause']],
+['Les émotions et la mémoire','Ce qui nous touche se retient mieux.','Associe une notion à un souvenir ou une histoire personnelle.','Une émotion = un marque-page.',['Histoire','Émotion','Lien','Souvenir']]];
+const memoKN=MEMO.map(([c,d,e,k,br],i,a)=>({s:'Mémoire & méthodes',c,a:'MYC',src:'Méthodes d’apprentissage',d,e,br,bx:br.map(()=>k),lv:1,x:{q:'Laquelle décrit « '+c+' » ?',o:[d,a[(i+3)%a.length][1],a[(i+7)%a.length][1]],r:0}}));
+// filtres
+let KF=(()=>{try{return JSON.parse(localStorage.getItem('myc-kf'))||{}}catch(e){return {}}})();KF={g:KF.g||'',a:KF.a||'',l:KF.l||''};
+const kfSave=()=>{try{localStorage.setItem('myc-kf',JSON.stringify(KF))}catch(e){}};
+function kAllowed(s){if(KF.g&&grpOf(s)!==KF.g)return false;if(KF.a&&!agesOf(s).includes(KF.a))return false;return true}
+function kLvOk(k){if(!KF.l)return true;const lv=k.lv||(k.wk?2:1);return KF.l==='1'?lv===1:lv===2}
+let KPOOL=null;
+kStatic=function(r){if(r===0||!KPOOL){const base=KN.filter(k=>(kFilter?k.s===kFilter:kAllowed(k.s))&&kLvOk(k));const rnd=Math.random;
+  const notYet=base.filter(k=>!items['m-'+kid(k)]),done=base.filter(k=>items['m-'+kid(k)]);KPOOL=[...notYet.sort(()=>rnd()-.5),...done.sort(()=>rnd()-.5)]}
+ return KPOOL.slice(r*14,(r+1)*14)};
+{const _bk=buildK;buildK=function(){KPOOL=null;return _bk.apply(this,arguments)}}
+function kfLabel(){const p=[kFilter||KF.g||'Tous les thèmes'];if(KF.a)p.push(KF.a+' ans');if(KF.l)p.push(KF.l==='1'?'Bases':'Approfondi');$('kTheme').textContent=p.join(' · ')+' ▾'}
+function kfHTML(){const ch=(k,v,l)=>`<button type="button" data-kf="${k}" data-v="${v}" class="${KF[k]===v?'on':''}" aria-pressed="${KF[k]===v}">${l}</button>`;
+ return `<div id="kfBox"><p class="note" style="margin:12px 0 0">Domaine</p><div class="chips kfc">${ch('g','','Tous')}${Object.keys(KG).map(g=>ch('g',g,g)).join('')}</div>
+ <p class="note" style="margin:8px 0 0">Âge</p><div class="chips kfc">${ch('a','','Tous')}${['15-18','18-25','26-59','60+'].map(a=>ch('a',a,a+' ans')).join('')}</div>
+ <p class="note" style="margin:8px 0 0">Niveau</p><div class="chips kfc">${ch('l','','Tous')}${ch('l','1','Bases')}${ch('l','2','Approfondi')}</div></div>`}
+{const sh=$('thSort');sh.insertAdjacentHTML('beforebegin',kfHTML());
+ $('themes').addEventListener('click',e=>{const b=e.target.closest('[data-kf]');if(!b)return;KF[b.dataset.kf]=b.dataset.v;kfSave();$('kfBox').outerHTML=kfHTML();if(kFilter&&!kAllowed(kFilter))kFilter='';renderThemes();kfLabel();buildK()});
+ const _rt=renderThemes;renderThemes=function(){_rt.apply(this,arguments);document.querySelectorAll('#thList [data-th]').forEach(b=>{const s=b.dataset.th;if(s&&!kAllowed(s))b.hidden=true;else if(s)b.title=grpOf(s)+' · '+agesOf(s).join(', ')+' ans'})};
+ let kfl=0;new MutationObserver(()=>{if(kfl)return;if(KF.a||KF.l||KF.g){kfl=1;kfLabel();setTimeout(()=>kfl=0)}}).observe($('kTheme'),{childList:true});}
+// chargement du catalogue
+(function(){const add=[...new Set(Object.values(KG).flat())].filter(s=>!SUBJ.includes(s));SUBJ.push(...add);KN.push(...memoKN);
+ fetch('savoir.json').then(r=>r.ok?r.json():{}).then(J=>{const have=new Set(KN.map(k=>k.c));
+  for(const [s,arr] of Object.entries(J||{})){if(!SUBJ.includes(s))SUBJ.push(s);const opts=arr.map(x=>x[3]);
+   arr.forEach(([c,d,e,o],i)=>{if(have.has(c))return;have.add(c);const w=[opts[(i+5)%opts.length],opts[(i+11)%opts.length]].filter(x=>x&&x!==o);
+    const r=Math.floor(Math.random()*(w.length+1));const op=[...w];op.splice(r,0,o);
+    KN.push({s,c,a:'Wikipédia',src:'Wikipédia, licence CC BY-SA',d,e:e||'',br:['Définition','Pour aller plus loin','À retenir'],bx:[d,e||d,c+' : '+o+'.'],lv:2,wk:1,x:{q:'« '+c+' », c’est…',o:op,r}})})}
+  if(curV==='savoir')buildK()}).catch(()=>{});
+ kfLabel()})();
 
 }
 </script>
