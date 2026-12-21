@@ -1,6 +1,6 @@
 /* Service worker MYC : met en cache l'appli pour l'ouvrir vite et hors ligne.
    Les données (Firebase) ne passent jamais par ce cache. */
-const V = 'myc-1.3.2';
+const V = 'myc-1.3.3';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'boot.js', 'config.js', 'mascot.webp', 'legal.html',
   'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js',
   'manifest.webmanifest', 'icons/icon-192.png'];

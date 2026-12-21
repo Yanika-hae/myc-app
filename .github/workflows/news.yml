@@ -1,0 +1,29 @@
+name: Actus officielles du jour
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Récupérer Service-Public.fr (licence Etalab 2.0)
+        run: python3 tools/news.py 60
+      - name: Enregistrer si changement
+        run: |
+          if git diff --quiet public/news.json; then echo "Rien de neuf"; exit 0; fi
+          git config user.name "MYC"
+          git config user.email "noreply@github.com"
+          git add public/news.json
+          git commit -m "Actus officielles du jour"
+          git push
