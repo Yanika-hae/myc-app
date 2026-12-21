@@ -2,30 +2,30 @@ name: Mettre en ligne MYC (GitHub Pages)
 on:
   push:
     branches: [main]
+    paths: ['public/**', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ["Actus officielles du jour"]
     types: [completed]
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
         with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          ref: main
+      - name: Publier le dossier public sur la branche gh-pages
+        run: |
+          cd public
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "MYC"
+          git config user.email "noreply@github.com"
+          git add -A
+          git commit -qm "Mise en ligne MYC ($(date -u +%F))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
