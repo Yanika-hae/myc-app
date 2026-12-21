@@ -1487,7 +1487,7 @@ const LG=[
 ['conf','Confidentialité',`<h4>Responsable du traitement</h4><p>La créatrice de MYC. Contact : marieyanikacharles@gmail.com</p>
 <h4>Données traitées et pourquoi</h4><ul>
 <li><b>Profil</b> (nom, pseudo, bio, photo, bannière) : personnaliser l’app. Base : exécution du service.</li>
-<li><b>Contenus personnels</b> (tempo, rituels, favoris, idées, livres, stories, défis et pitch de Présence) : faire fonctionner l’app et synchroniser tes appareils. Base : exécution du service.</li><li><b>Centres d’intérêt, langue et contenus déjà vus</b> : servent seulement à personnaliser ton feed et à ne jamais te remontrer la même chose. Restent sur ton appareil. Facultatif, modifiable dans ton profil.</li><li><b>Contenus Wikipédia</b> : des extraits d’articles de Wikipédia et des anecdotes de sa rubrique « Le saviez-vous ? » (licence CC BY-SA 4.0, jeu de données wikimedia/wiki-dyk) sont inclus dans le feed et dans Savoir, avec leur source. Dans l’application installée, de nouveaux extraits peuvent être demandés directement à Wikipédia : seule la recherche par thème est envoyée, sans tes données de compte.</li><li><b>Actu officielle</b> : des actualités de Service-Public.fr (licence Etalab 2.0) sont récupérées une fois par jour par le site de l’app, puis affichées dans le feed avec leur date et leur lien. Ton téléphone ne contacte pas Service-Public.fr, sauf si tu ouvres le lien.</li><li><b>Bien-être</b> (verres d’eau, heures de sommeil, cases cochées) et <b>genre</b> si tu le renseignes : servent seulement à adapter les conseils. Restent dans ton espace privé, ne sont jamais partagés ni analysés. Aucun suivi du cycle ni donnée médicale. Facultatif : tu peux ne rien remplir. Base : ton consentement, retirable à tout moment en effaçant ces données.</li>
+<li><b>Contenus personnels</b> (tempo, rituels, favoris, idées, livres, stories, défis et pitch de Présence) : faire fonctionner l’app et synchroniser tes appareils. Base : exécution du service.</li><li><b>Centres d’intérêt, langue et contenus déjà vus</b> : servent seulement à personnaliser ton feed et à ne jamais te remontrer la même chose. Restent sur ton appareil. Facultatif, modifiable dans ton profil.</li><li><b>Contenus Wikipédia</b> : des extraits d’articles de Wikipédia et des anecdotes de sa rubrique « Le saviez-vous ? » (licence CC BY-SA 4.0, jeu de données wikimedia/wiki-dyk) sont inclus dans le feed et dans Savoir, avec leur source. Dans l’application installée, de nouveaux extraits peuvent être demandés directement à Wikipédia : seule la recherche par thème est envoyée, sans tes données de compte.</li><li><b>Actu officielle</b> : des actualités de Service-Public.fr (licence Etalab 2.0) sont récupérées une fois par jour par le site de l’app, puis affichées dans le feed avec leur date et leur lien. Ton téléphone ne contacte pas Service-Public.fr, sauf si tu ouvres le lien.</li><li><b>Météo du jour, phrase du jour, objectif, révisions et studio de MYC</b> : servent à t’accompagner au quotidien. La météo et la phrase du jour restent uniquement sur ton appareil ; l’objectif et les révisions des cartes suivent ton compte. Facultatif.</li><li><b>Écouter une carte</b> : la lecture à voix haute utilise la voix de synthèse de ton téléphone ou de ton navigateur. Selon l’appareil, le texte de la carte peut être traité par le service vocal du système (par exemple Google ou Apple). Aucune donnée personnelle n’est lue.</li><li><b>Bien-être</b> (verres d’eau, heures de sommeil, cases cochées) et <b>genre</b> si tu le renseignes : servent seulement à adapter les conseils. Restent dans ton espace privé, ne sont jamais partagés ni analysés. Aucun suivi du cycle ni donnée médicale. Facultatif : tu peux ne rien remplir. Base : ton consentement, retirable à tout moment en effaçant ces données.</li>
 <li><b>Humeur</b> : peut révéler des informations sur ta santé. Elle n’est enregistrée que si tu la saisis, reste privée et peut être effacée. Base : ton consentement explicite (article 9.2.a du RGPD).</li>
 <li><b>Espace amis</b> (pseudo, bio publique, liste d’amis, messages) : mettre en relation les membres. Base : ton consentement, donné en rejoignant l’espace.</li>
 <li><b>Clé de chiffrement</b> : créée sur ton appareil et gardée dans ton espace privé, pour chiffrer tes messages.</li><li><b>Signalements</b> (texte du message signalé, auteur, date) : assurer la sécurité de l’espace. Base : intérêt légitime.</li><li><b>Compte</b> (e-mail, prénom, identifiant Google le cas échéant, dates de connexion) : te connecter et sécuriser ton compte. Le mot de passe est stocké chiffré par Firebase, MYC ne le voit jamais. Base : exécution du service.</li></ul>
@@ -2942,6 +2942,210 @@ function freshNW(k){const now=Date.now(),out=[];for(const n of NW){if(out.length
 const NWload=fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(j=>{NW=(Array.isArray(j)?j:[]).filter(n=>n&&n.u&&/^https:\/\/www\.service-public\.gouv\.fr\//.test(n.u)).sort((a,b)=>nwDate(b.d)-nwDate(a.d))}).catch(()=>{});
 {const _sb26=staticBatch;staticBatch=function(r){const a=_sb26(r);const ex=freshNW(3);if(!ex.length)return a;const out=[];let e=0;a.forEach((x,i)=>{out.push(x);if(i%5===1&&e<ex.length)out.push(ex[e++])});while(e<ex.length)out.push(ex[e++]);return out}}
 NWload.then(()=>{if(NW.length&&curV!=='savoir'&&$('feed').scrollTop<60){USED.clear();buildFeed()}});
+
+// p27 — idées Duolingo / Headway / Imprint / Finch
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dGap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const iiB=t=>`<button type="button" class="ii" data-tip="${esc(t)}" aria-label="Info">i</button>`;
+
+/* ---------- Livres en 5 idées (résumés écrits à la main) ---------- */
+const BKT='Livres en 5 idées';
+const BK5=[
+['L’Art de la guerre','Sun Tzu','vers le Ve siècle av. J.-C.','Gagner grâce à la préparation, la connaissance et la ruse, plutôt que par la force.','Avant un entretien ou une négociation, note ce que tu sais de toi, de l’autre et du terrain.',
+ [['Se connaître','Connaître ses forces et ses faiblesses évite de s’engager dans un combat perdu d’avance.'],['Connaître l’autre','Qui connaît l’autre et se connaît lui-même peut mener cent batailles sans danger.'],['Gagner sans combattre','La meilleure victoire est celle obtenue sans bataille, par la stratégie.'],['S’adapter au terrain','Comme l’eau épouse le relief, la stratégie change selon la situation.'],['Préparer avant d’agir','La victoire se décide avant le combat, par la préparation.']],
+ ['Selon Sun Tzu, la meilleure victoire est…',['celle obtenue sans combattre','la plus rapide','celle qui détruit l’adversaire'],0]],
+['Pensées pour moi-même','Marc Aurèle','vers 170-180','Le carnet personnel d’un empereur romain stoïcien : rester calme et juste face à ce qu’on ne contrôle pas.','Ce soir, écris une chose qui dépendait de toi aujourd’hui et une qui n’en dépendait pas.',
+ [['Ce qui dépend de toi','Tes jugements et tes actes dépendent de toi ; le reste, non. Concentre-toi dessus.'],['Le moment présent','On ne vit que l’instant présent : le passé et l’avenir nous échappent.'],['L’obstacle comme chemin','Une difficulté peut devenir l’occasion d’exercer une qualité.'],['Le bien commun','Ce qui n’est pas utile à la ruche n’est pas utile à l’abeille.'],['Se souvenir qu’on est mortel','Penser à la fin rappelle ce qui compte vraiment.']],
+ ['Marc Aurèle était…',['un empereur romain','un esclave grec','un général carthaginois'],0]],
+['Le Prince','Machiavel','écrit en 1513, publié en 1532','Un manuel réaliste sur la façon de prendre et garder le pouvoir, tel qu’il s’exerce vraiment.','Quand tu analyses un discours politique, sépare ce qui est montré de ce qui est fait.',
+ [['Craint plutôt qu’aimé','S’il faut choisir, il est plus sûr d’être craint qu’aimé, mais jamais haï.'],['Virtù et fortune','Le hasard décide d’une part des choses ; le talent et l’audace font le reste.'],['Les apparences','Tout le monde voit ce que tu parais, peu savent ce que tu es.'],['Ses propres forces','Un pouvoir qui dépend des autres est fragile : compte d’abord sur toi.'],['Le réalisme','Décrire le monde tel qu’il est, et non tel qu’on voudrait qu’il soit.']],
+ ['Pour Machiavel, s’il faut choisir, mieux vaut être…',['craint qu’aimé','aimé que craint','ignoré de tous'],0]],
+['Discours de la méthode','René Descartes','1637','Une méthode pour bien conduire sa raison et chercher la vérité, en doutant de tout ce qui n’est pas certain.','Face à un problème complexe, découpe-le en petites parties et traite la plus simple d’abord.',
+ [['L’évidence','N’accepter pour vrai que ce qui est clairement et distinctement vrai.'],['Diviser','Découper chaque difficulté en autant de parties que nécessaire.'],['Ordonner','Aller du plus simple au plus complexe, pas à pas.'],['Vérifier','Faire des relevés complets pour être sûr de ne rien oublier.'],['Je pense, donc je suis','Même en doutant de tout, je ne peux pas douter que je pense.']],
+ ['Quelle phrase vient du Discours de la méthode ?',['« Je pense, donc je suis »','« Connais-toi toi-même »','« L’homme est un loup pour l’homme »'],0]],
+['De la brièveté de la vie','Sénèque','vers 49','La vie n’est pas trop courte : c’est nous qui la gaspillons en occupations vides.','Repère une activité qui te prend du temps sans rien t’apporter, et réduis-la cette semaine.',
+ [['On la gaspille','La vie est assez longue si on sait l’employer.'],['Le temps, vrai trésor','On protège son argent, mais on laisse les autres prendre son temps.'],['Ne pas remettre','Attendre demain, c’est perdre aujourd’hui.'],['Les faux affairés','Être occupé·e n’est pas la même chose que vivre.'],['Le loisir studieux','Le temps passé à apprendre et réfléchir est du temps vraiment vécu.']],
+ ['Pour Sénèque, la vie…',['n’est pas courte, on la gaspille','est trop courte pour apprendre','ne dépend que du destin'],0]],
+['Le Petit Prince','Antoine de Saint-Exupéry','1943','Un conte poétique sur l’amitié, l’amour et le regard des adultes sur le monde.','Appelle ou écris à quelqu’un que tu as « apprivoisé » et que tu n’as pas vu depuis longtemps.',
+ [['L’essentiel est invisible','On ne voit bien qu’avec le cœur.'],['Apprivoiser','Créer des liens rend l’autre unique au monde.'],['Être responsable','Tu deviens responsable de ce que tu as apprivoisé.'],['Les grandes personnes','Elles aiment les chiffres et oublient ce qui compte.'],['Le temps donné','C’est le temps passé pour sa rose qui la rend importante.']],
+ ['Qui dit « On ne voit bien qu’avec le cœur » ?',['le renard','le roi','le businessman'],0]],
+['Un rien peut tout changer (Atomic Habits)','James Clear','2018','Les petites habitudes, répétées chaque jour, produisent de grands changements.','Choisis une habitude et commence par sa version de 2 minutes, dès demain.',
+ [['1 % par jour','De petits progrès quotidiens s’additionnent avec le temps.'],['Des systèmes','On ne s’élève pas au niveau de ses objectifs, on retombe au niveau de ses systèmes.'],['L’identité','Pense « je suis quelqu’un qui lit » plutôt que « je veux lire ».'],['Les 4 lois','Rendre l’habitude évidente, attirante, facile et satisfaisante.'],['La règle des 2 minutes','Commence par une version de l’habitude qui prend moins de 2 minutes.']],
+ ['La « règle des 2 minutes » consiste à…',['commencer par une version très courte de l’habitude','faire une pause toutes les 2 minutes','répondre aux messages en 2 minutes'],0]],
+['Système 1 / Système 2','Daniel Kahneman','2011','Notre pensée a deux vitesses : une rapide et intuitive, une lente et réfléchie. La rapide nous trompe souvent.','Avant une décision importante, attends une nuit et relis-la avec ton « Système 2 ».',
+ [['Système 1','Rapide, automatique, intuitif : il répond avant qu’on réfléchisse.'],['Système 2','Lent, conscient, il demande un effort et se fatigue vite.'],['L’ancrage','Un premier chiffre entendu influence nos estimations suivantes.'],['L’aversion à la perte','Perdre fait plus mal que gagner ne fait plaisir.'],['La disponibilité','On juge un risque plus probable s’il nous vient facilement à l’esprit.']],
+ ['Chez Kahneman, le système rapide et intuitif s’appelle…',['le Système 1','le Système 2','le Système 0'],0]],
+['Les 7 habitudes de ceux qui réalisent tout ce qu’ils entreprennent','Stephen R. Covey','1989','Sept principes pour passer de la dépendance à l’autonomie, puis à la coopération.','Écris la phrase que tu aimerais qu’on dise de toi dans 10 ans, et garde-la en vue.',
+ [['Être proactif','Tu choisis ta réponse face aux événements.'],['La fin en tête','Commence en sachant où tu veux arriver.'],['L’important d’abord','Fais passer l’important avant l’urgent.'],['Comprendre d’abord','Cherche à comprendre avant de chercher à être compris.'],['Gagnant-gagnant','Cherche des accords où chacun y gagne.']],
+ ['« L’important avant l’urgent » vient de…',['Stephen Covey','Sun Tzu','Descartes'],0]],
+['Découvrir un sens à sa vie','Viktor Frankl','1946','Un psychiatre rescapé des camps nazis montre que trouver un sens aide à traverser l’épreuve.','Note ce qui donne du sens à ta semaine : une personne, un projet, une cause.',
+ [['La dernière liberté','On peut tout prendre à un être humain, sauf le choix de son attitude.'],['Le sens se découvre','Il ne s’invente pas, il se trouve dans ce qu’on vit et fait.'],['Trois chemins','Créer ou agir, aimer ou vivre une expérience, faire face à la souffrance.'],['Un « pourquoi »','Qui a un pourquoi peut supporter presque n’importe quel comment.'],['La logothérapie','La thérapie qu’il a fondée, centrée sur la recherche de sens.']],
+ ['Viktor Frankl a fondé…',['la logothérapie','la psychanalyse','le behaviorisme'],0]],
+['Influence et manipulation','Robert Cialdini','1984','Six leviers psychologiques nous poussent à dire oui. Les connaître aide à s’en protéger.','La prochaine fois qu’une offre te presse, demande-toi quel levier elle utilise.',
+ [['Réciprocité','On se sent obligé·e de rendre ce qu’on a reçu.'],['Engagement','Après un petit oui, on a tendance à rester cohérent et à dire oui encore.'],['Preuve sociale','On fait ce que font les autres, surtout quand on doute.'],['Autorité','On obéit plus facilement à ce qui a l’air d’un expert.'],['Rareté','Ce qui semble rare ou limité paraît plus désirable.']],
+ ['« Plus que 2 places ! » utilise le levier de…',['la rareté','la réciprocité','l’autorité'],0]],
+['Deep Work','Cal Newport','2016','La capacité à se concentrer sans distraction devient rare, et donc précieuse.','Bloque 45 minutes sans téléphone demain, sur ta tâche la plus importante.',
+ [['Profond ou superficiel','Le travail profond crée de la valeur ; le superficiel occupe.'],['Des blocs de temps','Réserve des plages fixes pour te concentrer.'],['Accepter l’ennui','Ne pas sortir son téléphone au moindre temps mort entraîne la concentration.'],['Trier les outils','Garde un outil seulement s’il sert vraiment tes objectifs.'],['Le rituel de fin','Terminer la journée par un bilan aide le cerveau à décrocher.']],
+ ['Selon Cal Newport, pour mieux se concentrer il faut…',['réserver des blocs de temps sans distraction','travailler en multitâche','répondre à tout immédiatement'],0]],
+['Osez réussir ! (Mindset)','Carol Dweck','2006','Croire qu’on peut progresser change la façon d’apprendre et d’affronter l’échec.','Remplace « je n’y arrive pas » par « je n’y arrive pas encore ».',
+ [['Fixe ou évolutif','On croit soit que ses capacités sont figées, soit qu’elles se développent.'],['Le « pas encore »','Un échec n’est pas une fin, c’est une étape.'],['Féliciter l’effort','Valoriser l’effort et la méthode plutôt que le « don ».'],['L’échec informe','Il indique quoi travailler ensuite.'],['On peut changer','L’état d’esprit lui-même s’apprend.']],
+ ['Pour encourager quelqu’un, Carol Dweck conseille de féliciter…',['son effort et sa méthode','son intelligence','sa chance'],0]],
+['Les Quatre Accords toltèques','Don Miguel Ruiz','1997','Quatre engagements simples pour se libérer des croyances qui font souffrir.','Aujourd’hui, avant de supposer ce que pense quelqu’un, pose-lui la question.',
+ [['Une parole impeccable','Parle avec intégrité, sans te dénigrer ni médire des autres.'],['Rien de personnel','Ce que font les autres parle d’eux, pas de toi.'],['Pas de suppositions','Ose poser des questions plutôt que deviner.'],['Faire de son mieux','Ton mieux change selon les jours, et c’est suffisant.'],['Les croyances apprises','On a appris très tôt des règles qu’on peut remettre en question.']],
+ ['Lequel est un des quatre accords ?',['Ne fais pas de suppositions','Sois toujours le meilleur','Ne change jamais d’avis'],0]],
+['Sapiens','Yuval Noah Harari','2011','Une brève histoire de l’humanité, de la préhistoire à aujourd’hui, à travers trois grandes révolutions.','Repère une « fiction commune » de ton quotidien : l’argent, une marque, un pays…',
+ [['La révolution cognitive','Il y a environ 70 000 ans, Sapiens apprend à raconter des histoires et des fictions.'],['Les fictions communes','Croire ensemble aux mêmes récits permet de coopérer à des millions.'],['La révolution agricole','Elle nourrit plus de monde, mais rend la vie de chacun plus dure.'],['L’unification','L’argent, les empires et les religions rapprochent les humains.'],['La révolution scientifique','Elle commence quand on admet ce qu’on ne sait pas.']],
+ ['Selon Harari, Sapiens coopère en grand nombre grâce…',['aux fictions communes','à la force physique','au climat'],0]],
+['Comment se faire des amis','Dale Carnegie','1936','Des conseils simples et concrets pour mieux s’entendre avec les autres.','Dans ta prochaine conversation, pose deux questions sur l’autre avant de parler de toi.',
+ [['Ne pas critiquer','La critique braque ; la compréhension ouvre.'],['S’intéresser vraiment','On se fait plus d’amis en s’intéressant aux autres qu’en cherchant à les intéresser.'],['Le prénom','Pour chacun, son prénom est le plus doux des sons.'],['Écouter','Encourage l’autre à parler de lui.'],['Apprécier sincèrement','Exprime une reconnaissance honnête et précise.']],
+ ['Selon Carnegie, pour se faire des amis, il faut surtout…',['s’intéresser sincèrement aux autres','parler beaucoup de soi','avoir toujours raison'],0]]
+];
+
+if(!SUBJ.includes(BKT))SUBJ.push(BKT);
+BK5.forEach(([c,a,y,d,e,ids,[q,o,r]],i)=>{const sh=i%3,op=o.map((_,j)=>o[(j+sh)%3]);KN.push({s:BKT,c,a,src:c+', '+y,d,e,br:ids.map(x=>x[0]),bx:ids.map(x=>x[1]),lv:1,bk:1,x:{q,o:op,r:op.indexOf(o[r])}})});
+
+/* ---------- Révision espacée : J+1, J+3, J+7, J+21, J+60 ---------- */
+const SRD=[1,3,7,21,60];
+function srOf(id){const s=items['sr-'+id];if(s)return s;const m=items['m-'+id];return {n:0,l:(m&&m.d)||'2026-01-01'}}
+function srDue(){const out=[];for(const k of KN){const id=kid(k);if(!items['m-'+id])continue;const s=srOf(id);if(dGap(s.l,TK)>=SRD[Math.min(s.n,4)])out.push(k);if(out.length>=40)break}return out}
+function srHit(k,ok){const id=kid(k);if(!items['m-'+id])return;const s=srOf(id);save('sr-'+id,ok?{n:Math.min(s.n+1,4),l:TK}:{n:0,l:TK})}
+{const _ks=kStatic;kStatic=function(r){const a=_ks(r);if(r!==0||kFilter)return a;const due=srDue().sort(()=>Math.random()-.5).slice(0,8).map(k=>Object.assign({},k,{_rv:1}));return due.concat(a)}}
+
+/* ---------- Nouveaux formats Savoir ---------- */
+const ART=[
+ '<circle cx="60" cy="26" r="16"/><path d="M52 44h16M54 50h12M60 4v-2M36 26h-4M88 26h-4M43 10l-3-3M77 10l3-3"/>',
+ '<path d="M20 12h34a6 6 0 016 6v34a6 6 0 00-6-6H20zM100 12H66a6 6 0 00-6 6v34a6 6 0 016-6h34z"/>',
+ '<path d="M14 40c20-30 40 10 60-14s30 6 32 6"/><path d="M96 26l10 6-10 6"/>',
+ '<path d="M60 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>',
+ '<circle cx="60" cy="30" r="22"/><path d="M48 30l8 8 16-16"/>',
+ '<path d="M30 48V26M50 48V16M70 48V30M90 48V10"/><path d="M22 52h78"/>',
+ '<path d="M60 52S30 36 30 20a14 14 0 0130-4 14 14 0 0130 4c0 16-30 32-30 32z"/>'];
+const TFC={};function tfAlt(k,n){let L=TFC[k.s];if(!L){L=TFC[k.s]=KN.filter(o=>o.s===k.s&&o.d)}const o=L.filter(x=>x.c!==k.c);return o.length?o[(n*13+7)%o.length]:null}
+const NEWF={
+ lesson:(k,n)=>{const bx=k.bx||[];const S=[[k.s,k.c,k.bk?k.a:''],['En une phrase',k.d],...(k.br||[]).slice(0,k.bk?5:3).map((b,i)=>[b,bx[i]||'']),...(k.e?[[k.bk?'À essayer':'Exemple',k.e]]:[])];
+  return `<article class="slide kslide lsn"><div class="txt" style="width:100%"><span class="chip">Leçon animée · ${esc(k.s)}</span><div class="ls">${S.map((s,i)=>`<div class="ls-s${i?'':' on'}"><svg class="ls-art" viewBox="0 0 120 60" aria-hidden="true">${ART[(i+n)%ART.length]}</svg><small>${esc(s[0])}</small><b>${esc(s[1])}</b>${s[2]?`<em>${esc(s[2])}</em>`:''}</div>`).join('')}</div>
+  <div class="ls-dots" aria-hidden="true">${S.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><div class="row ls-nav"><button class="btn" data-lsp aria-label="Écran précédent">‹</button><button class="btn main" data-lsn aria-label="Écran suivant">›</button></div></div>${kRail(k,n)}</article>`},
+ cloze:(k,n)=>{const br=(k.br||[]).slice(0,4),bx=k.bx||[];if(br.length<3)return NEWF.lesson(k,n);const ord=br.map((_,i)=>i).sort((a,b)=>((a*7+n)%5)-((b*7+n)%5));
+  return `<article class="slide kslide czs"><div class="txt" style="width:100%"><span class="chip">Schéma à trous · ${esc(k.s)}</span><div class="cz"><div class="cz-c">${esc(k.c)}</div>
+  <div class="cz-g">${br.map((b,i)=>`<div class="cz-b"><span class="cz-h" data-czh="${i}">?</span><span>${esc(short(bx[i]||'',95))}</span></div>`).join('')}</div>
+  <div class="cz-w">${ord.map(i=>`<button class="cz-o" data-czo="${i}">${esc(br[i])}</button>`).join('')}</div></div></div>${kRail(k,n)}</article>`},
+ tf:(k,n)=>{const alt=tfAlt(k,n),truth=!alt||((n*7+3)%2===0),d=truth?k.d:alt.d;
+  return `<article class="slide kslide tfs"><div class="txt" style="width:100%"><span class="chip">Vrai ou faux · ${esc(k.s)}</span><h2>${esc(k.c)}</h2><p class="tf-q">${esc(short(d,230))}</p>
+  <div class="row tf-b" data-tf="${truth?1:0}"><button class="btn" data-tfa="1">Vrai</button><button class="btn" data-tfa="0">Faux</button></div><p class="tf-r" hidden></p></div>${kRail(k,n)}</article>`},
+ quiz:(k,n)=>{if(!k.x||!k.x.o)return NEWF.tf(k,n);
+  return `<article class="slide kslide qzs"><div class="txt" style="width:100%"><span class="chip">QCM express · ${esc(k.s)}</span><h2 class="qz-q">${esc(k.x.q)}</h2><div class="qz" data-qr="${k.x.r}">${k.x.o.map((o,i)=>`<button class="btn qz-o" data-qo="${i}">${esc(o)}</button>`).join('')}</div><p class="tf-r" hidden></p></div>${kRail(k,n)}</article>`},
+ audio:(k,n)=>`<article class="slide kslide aus"><div class="txt" style="width:100%"><span class="chip">Écoute · ${esc(k.s)}</span><h2>${esc(k.c)}</h2>
+  <button class="au-p" data-say="${n}" aria-label="Écouter la carte"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button><p class="au-t">${esc(short(k.d,150))}</p></div>${kRail(k,n)}</article>`};
+FMTS.push(['lesson','Leçon animée'],['cloze','Schéma à trous'],['tf','Vrai ou faux'],['quiz','QCM express'],['audio','Écoute']);
+$('fmtSort').innerHTML=FMTS.map(([v,l])=>`<button data-fm="${v}" aria-pressed="${v===kFmt}">${l}</button>`).join('');
+const MIX=['map','lesson','sketch','tf','comic','cloze','flash','quiz'];
+const SAYI='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>Écouter';
+{const _kr=kRail;kRail=function(k,n){const h=_kr(k,n);const i=h.lastIndexOf('</div>');return h.slice(0,i)+`<button data-say="${n}">${SAYI}</button>`+h.slice(i)}}
+{const _kh=kHTML;kHTML=function(k,n){
+ if(k._rv)return kAlt(k,n,'flash').replace('Flashcard · ','Révision · ');
+ const fm=kFmt||(k.d?(k.bk?'lesson':MIX[n%MIX.length]):'map');
+ if(NEWF[fm]&&k.d)return NEWF[fm](k,n);
+ if(fm==='map'||!k.d){const s=kFmt;kFmt='map';let h=_kh(k,n);kFmt=s;return h.replace(/<\/div>\s*<\/article>\s*$/,`<button data-say="${n}">${SAYI}</button></div></article>`)}
+ return kAlt(k,n,fm)}}
+
+/* lecture à voix haute (voix du téléphone, gratuite, hors ligne) */
+let SPK=null;
+function sayK(k,btn){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){react('Ton téléphone ne peut pas lire à voix haute.');return}
+ const was=SPK;ss.cancel();document.querySelectorAll('[data-say].on').forEach(b=>b.classList.remove('on'));SPK=null;if(was===k)return;
+ const t=[k.c+'.',k.d,...(k.br||[]).map((b,i)=>b+'. '+((k.bx||[])[i]||'')),k.e?((k.bk?'À essayer : ':'Exemple : ')+k.e):''].filter(Boolean).join(' ').replace(/\bMYC\b/g,'Maïk');
+ const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';const v=(ss.getVoices()||[]).find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=1;u.pitch=1.3;
+ u.onend=u.onerror=()=>{if(btn)btn.classList.remove('on');if(SPK===k)SPK=null};if(btn)btn.classList.add('on');SPK=k;ss.speak(u)}
+addEventListener('hashchange',()=>{try{speechSynthesis.cancel()}catch(e){}SPK=null});
+
+/* interactions des nouveaux formats */
+function lsGo(sl,d){const S=[...sl.querySelectorAll('.ls-s')],D=[...sl.querySelectorAll('.ls-dots i')];let i=S.findIndex(x=>x.classList.contains('on'));const j=Math.max(0,Math.min(S.length-1,i+d));if(j===i)return false;
+ S[i].classList.remove('on');S[j].classList.add('on');D.forEach((x,m)=>x.classList.toggle('on',m===j));if(j===S.length-1){const k=KL[+sl.querySelector('[data-ks]').dataset.ks];if(k)srHit(k,1);goalTick(k)}return true}
+$('kfeed').addEventListener('click',e=>{const t=e.target,sl=t.closest('.slide');if(!sl)return;const nEl=sl.querySelector('[data-ks]'),k=nEl?KL[+nEl.dataset.ks]:null;
+ if(t.closest('[data-lsn]')){sl._lt=Date.now();lsGo(sl,1);return}
+ if(t.closest('[data-lsp]')){sl._lt=Date.now();lsGo(sl,-1);return}
+ const sy=t.closest('[data-say]');if(sy){const kk=KL[+sy.dataset.say];if(kk)sayK(kk,sy);return}
+ const zo=t.closest('[data-czo]');if(zo&&!zo.disabled){const h=[...sl.querySelectorAll('.cz-h:not(.ok)')][0];if(!h)return;
+  if(h.dataset.czh===zo.dataset.czo){h.textContent=zo.textContent;h.classList.add('ok');zo.disabled=true;if(!sl.querySelector('.cz-h:not(.ok)')){react('Schéma complet !','malin');if(k){srHit(k,1);goalTick(k)}}}
+  else{h.classList.add('no');setTimeout(()=>h.classList.remove('no'),900)}return}
+ const tf=t.closest('[data-tfa]');if(tf){const box=tf.parentElement;if(box.dataset.done)return;box.dataset.done=1;const ok=tf.dataset.tfa===box.dataset.tf;tf.classList.add(ok?'good':'bad');
+  const r=sl.querySelector('.tf-r');r.hidden=false;r.textContent=ok?'Bonne réponse !':(box.dataset.tf==='1'?'C’était vrai.':'C’était faux. La bonne définition : '+short(k?k.d:'',200));if(k){srHit(k,ok);goalTick(k)}if(ok)pose('malin');return}
+ const qo=t.closest('[data-qo]');if(qo){const box=qo.parentElement;if(box.dataset.done)return;box.dataset.done=1;const r=+box.dataset.qr,ok=+qo.dataset.qo===r;qo.classList.add(ok?'good':'bad');box.children[r].classList.add('good');
+  const p=sl.querySelector('.tf-r');p.hidden=false;p.textContent=ok?'Bonne réponse !':'La bonne réponse est en vert.';if(k){srHit(k,ok);goalTick(k)}if(ok)pose('malin');return}
+ if(t.closest('[data-knew]')&&k){srHit(k,1);goalTick(k)}
+ if(t.closest('[data-again]')&&k){srHit(k,0);goalTick(k)}});
+// leçon animée : avance seule, doucement, quand elle est à l'écran
+setInterval(()=>{if(curV!=='savoir'||document.hidden)return;const H=innerHeight;document.querySelectorAll('#kfeed .lsn').forEach(sl=>{const r=sl.getBoundingClientRect();if(r.top>-H*.3&&r.bottom<H*1.3&&Math.abs(r.top)<H*.4&&(sl._lt||(sl._lt=Date.now()))&&Date.now()-sl._lt>9000){sl._lt=Date.now()-3500;lsGo(sl,1)}})},1000);
+
+/* ---------- Objectif du jour (2 / 5 / 10 cartes) ---------- */
+const GOALS=[2,5,10];
+function goalN(){const g=+((items.me||{}).goal);return GOALS.includes(g)?g:5}
+function goalDay(){const g=LSg('myc-goald',{});return g.d===TK?g:{d:TK,ids:[]}}
+function goalTick(k){if(!k)return;const g=goalDay(),id=kid(k);if(g.ids.includes(id))return;g.ids.push(id);LSs('myc-goald',g);
+ if(g.ids.length===goalN()){const h=LSg('myc-goalh',{});h[TK]=1;LSs('myc-goalh',h);react('Objectif du jour atteint ! 🎉','fete');try{renderStats()}catch(e){}}renderGoal()}
+function renderGoal(){const n=goalDay().ids.length,g=goalN(),p=Math.min(100,Math.round(n/g*100));document.querySelectorAll('[data-goal]').forEach(b=>{b.querySelector('b').style.width=p+'%';b.querySelector('em').textContent=Math.min(n,g)+'/'+g;b.classList.toggle('full',n>=g)});renderStudio()}
+// une carte compte quand elle reste 3 s à l'écran dans Savoir
+{let last=null,since=0;setInterval(()=>{if(curV!=='savoir'||document.hidden)return;const el=document.elementFromPoint(innerWidth/2,innerHeight/2),sl=el&&el.closest('#kfeed .slide'),ks=sl&&sl.querySelector('[data-ks]');if(!ks){last=null;return}
+ const n=+ks.dataset.ks;if(n!==last){last=n;since=Date.now();return}if(Date.now()-since>3000&&KL[n]){goalTick(KL[n]);since=Infinity}},1000)}
+const GOALH=`<button type="button" class="goal" data-goal aria-label="Objectif du jour, toucher pour changer"><span>Objectif du jour</span><i><b></b></i><em></em></button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(!b)return;const g=GOALS[(GOALS.indexOf(goalN())+1)%GOALS.length];save('me',{...me(),goal:g});renderGoal();tell2('Objectif : '+g+' cartes par jour')});
+
+/* ---------- Série douce : 2 jours de pause par semaine ---------- */
+const wkOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x)};
+streak=function(){const GH=LSg('myc-goalh',{}),ok=k=>doneDay(k)||!!GH[k];let n=0;const pz={},d=new Date(today);if(!ok(dkey(d)))d.setDate(d.getDate()-1);
+ for(let i=0;i<800;i++){const k=dkey(d);if(ok(k))n++;else{const w=wkOf(d);pz[w]=(pz[w]||0)+1;if(pz[w]>2)break}d.setDate(d.getDate()-1)}return n};
+document.querySelectorAll('#routine .ii').forEach(b=>{if(/jamais deux jours/i.test(b.dataset.tip||'')){b.dataset.tip='On ne saute jamais, on réduit. Ta série garde 2 jours de pause par semaine : pas de pression.';b.setAttribute('aria-label','Info : '+b.dataset.tip)}});
+
+/* ---------- Le studio de MYC : la mascotte évolue ---------- */
+const ACC=[
+ ['etoiles','Étincelles',3,'<g fill="#ffd166" stroke="#fff" stroke-width="3"><path d="M50 95l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M398 160l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M392 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>'],
+ ['noeud','Nœud',10,'<g transform="translate(348 78) rotate(18)"><path d="M0 0L-36-22V22ZM0 0L36-22V22Z" fill="#ff5fa2" stroke="#7b2cbf" stroke-width="5" stroke-linejoin="round"/><circle r="10" fill="#ff8fc1" stroke="#7b2cbf" stroke-width="5"/></g>'],
+ ['lunettes','Lunettes',20,'<g fill="#ffffff26" stroke="#3c096c" stroke-width="7"><circle cx="176" cy="214" r="31"/><circle cx="246" cy="214" r="31"/><path d="M207 210q4-6 8 0" fill="none"/></g>'],
+ ['echarpe','Écharpe',35,'<g stroke="#5a189a" stroke-width="4" stroke-linejoin="round"><path d="M112 282Q220 322 328 282L332 312Q220 354 108 312Z" fill="#9d4edd"/><path d="M262 312l20 74-32 5-8-70Z" fill="#9d4edd"/><path d="M150 300l6 22M190 310l3 24M230 312l0 24M270 306l-3 23" stroke="#e0aaff" stroke-width="7"/></g>'],
+ ['badge','Badge On Air',55,'<g transform="translate(276 336)"><rect width="122" height="38" rx="19" fill="#e63946" stroke="#fff" stroke-width="4"/><circle cx="20" cy="19" r="7" fill="#fff"/><text x="70" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#fff">ON AIR</text></g>'],
+ ['couronne','Couronne',80,'<path d="M178 54L184 14 202 36 220 6 238 36 256 14 262 54Z" fill="#ffd166" stroke="#b5651d" stroke-width="5" stroke-linejoin="round"/>']];
+const DEC=[['nuit','Nuit étoilée',0,'radial-gradient(circle at 20% 20%,#fff8 0 1px,#0000 2px) 0 0/34px 34px,linear-gradient(180deg,#10002b,#3c096c)'],
+ ['neon','Néon',8,'radial-gradient(60% 50% at 50% 100%,#ff5fa2aa,#0000),linear-gradient(180deg,#0b0014,#240046)'],
+ ['plage','Plage',18,'linear-gradient(180deg,#ffb4a2 0,#ffcdb2 45%,#48cae4 46%,#0096c7 70%,#f4d58d 71%)'],
+ ['foret','Forêt',30,'radial-gradient(40% 30% at 20% 100%,#1b4332,#0000),radial-gradient(40% 35% at 80% 100%,#2d6a4f,#0000),linear-gradient(180deg,#b7e4c7,#52b788)'],
+ ['espace','Espace',45,'radial-gradient(circle at 75% 25%,#ffd166 0 14px,#0000 15px),radial-gradient(circle at 30% 30%,#fff9 0 1px,#0000 2px) 0 0/22px 22px,linear-gradient(180deg,#000,#14213d)'],
+ ['scene','Grande scène',70,'conic-gradient(from 200deg at 50% -10%,#0000 0 20deg,#ffd16666 25deg,#0000 30deg 50deg,#e0aaff66 55deg,#0000 60deg),linear-gradient(180deg,#240046,#000)']];
+function xp(){let n=0;for(const k in items){if(k.startsWith('m-k-'))n+=2;else if(k.startsWith('f-'))n+=1;else if(k.startsWith('d-')&&doneDay(k.slice(2)))n+=3}
+ return n+Object.keys(LSg('myc-goalh',{})).length*3+Object.keys(LSg('myc-jr',{})).length*2+Object.keys(LSg('myc-meteo',{})).length}
+function accSet(){const s=LSg('myc-acc',{a:['etoiles'],dc:'nuit'}),X=xp();return {a:(s.a||[]).filter(id=>{const A=ACC.find(x=>x[0]===id);return A&&X>=A[2]}),dc:(DEC.find(x=>x[0]===s.dc&&X>=x[2])||DEC[0])[0]}}
+function accApply(){const s=accSet();const svg=ACC.filter(a=>s.a.includes(a[0])).map(a=>a[3]).join('');
+ document.documentElement.style.setProperty('--acc',svg?`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 526" preserveAspectRatio="xMidYMax meet">'+svg+'</svg>')}")`:'none')}
+function renderStudio(){const el=$('mStudio');accApply();if(!el)return;const X=xp(),s=accSet(),nx=[...ACC,...DEC].map(x=>x[2]).filter(v=>v>X).sort((a,b)=>a-b)[0];
+ $('stStage').style.background=(DEC.find(d=>d[0]===s.dc)||DEC[0])[3];
+ $('stXp').textContent=X+' ✦'+(nx?' · prochain à '+nx:'');$('stBar').style.width=(nx?Math.round(X/nx*100):100)+'%';
+ $('stAcc').innerHTML=ACC.map(([id,l,need])=>X>=need?`<button class="stc" data-acc="${id}" aria-pressed="${s.a.includes(id)}">${l}</button>`:`<span class="stc lock">🔒 ${need}</span>`).join('');
+ $('stDec').innerHTML=DEC.map(([id,l,need])=>X>=need?`<button class="stc" data-dec="${id}" aria-pressed="${s.dc===id}">${l}</button>`:`<span class="stc lock">🔒 ${need}</span>`).join('')}
+(function(){const ps=document.querySelector('#profil .pstats');const box=document.createElement('div');box.className='studio';box.id='mStudio';
+ box.innerHTML=`${GOALH}<div class="st-in"><div class="st-stage" id="stStage"><span class="face kani" role="img" aria-label="MYC"></span></div><div class="st-info"><div class="st-h"><b>Le studio de MYC</b>${iiB('MYC gagne des étincelles ✦ quand tu prends soin de toi : retenir une carte, finir ton objectif, écrire ta phrase du jour… Elles débloquent des accessoires et des décors. Jamais de punition si tu t’absentes.')}</div>
+ <div class="st-xp"><i><b id="stBar"></b></i><span id="stXp"></span></div></div></div><div class="st-row" id="stAcc"></div><div class="st-row" id="stDec"></div>`;
+ if(ps)ps.insertAdjacentElement('afterend',box);else $('pBody').insertAdjacentElement('beforebegin',box);
+ box.addEventListener('click',e=>{const a=e.target.closest('[data-acc]'),d=e.target.closest('[data-dec]');if(!a&&!d)return;const s=accSet();
+  if(a){const id=a.dataset.acc;s.a=s.a.includes(id)?s.a.filter(x=>x!==id):[...s.a,id]}if(d)s.dc=d.dataset.dec;LSs('myc-acc',s);renderStudio();pose('fete')})})();
+
+/* ---------- Météo du jour + phrase du jour (privées, sur le téléphone) ---------- */
+const METEO=[['soleil','☀️','Soleil'],['nuages','⛅','Nuages'],['pluie','🌧️','Pluie']];
+const meteoToday=()=>LSg('myc-meteo',{})[TK]||'';
+(function(){const w=$('week');if(!w)return;w.insertAdjacentHTML('afterend',`${GOALH}<div class="card md" id="mdCard"><div class="md-h"><b>Météo du jour</b>${iiB('Un tap pour dire comment tu te sens. Les jours gris, MYC ajoute plus de pauses respiration dans ton feed. Reste sur ton téléphone.')}</div>
+ <div class="md-b" id="mdB" role="group" aria-label="Météo du jour">${METEO.map(([v,e,l])=>`<button data-md="${v}" aria-pressed="false"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}</div>
+ <div class="md-h" style="margin-top:12px"><label for="jrT"><b>Ma phrase du jour</b></label>${iiB('Ce qui a compté aujourd’hui, en une phrase. Privé : reste sur ton téléphone.')}</div>
+ <div class="row jr"><input id="jrT" maxlength="160" placeholder="Ce qui a compté aujourd’hui…" autocomplete="off"><button class="btn main" id="jrOk">OK</button></div>
+ <details class="pfd jrd"><summary>Mes derniers jours</summary><div id="jrL"></div></details></div>`);
+ const paint=()=>{const m=meteoToday();$('mdB').querySelectorAll('[data-md]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===m));const J=LSg('myc-jr',{});$('jrT').value=J[TK]||'';
+  const L=Object.entries(J).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,14);const M=LSg('myc-meteo',{});
+  $('jrL').innerHTML=L.length?L.map(([d,t])=>`<p class="jr-i"><small>${esc(new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))} ${(METEO.find(x=>x[0]===M[d])||['',''])[1]}</small>${esc(t)}</p>`).join(''):'<p class="note">Rien pour l’instant.</p>'};
+ $('mdB').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;const M=LSg('myc-meteo',{});M[TK]=b.dataset.md;LSs('myc-meteo',M);paint();renderStudio();
+  react(b.dataset.md==='pluie'?'Journée grise ? On y va doucement, avec des pauses.':b.dataset.md==='nuages'?'Merci de me le dire. Petit à petit.':'Super ! Profite de cette énergie.',b.dataset.md==='pluie'?'calme':'joie');USED.clear();buildFeed()});
+ const saveJ=()=>{const v=$('jrT').value.trim();const J=LSg('myc-jr',{});if(v)J[TK]=v;else delete J[TK];LSs('myc-jr',J);paint();renderStudio();if(v)react('Noté. Belle journée à toi.','coeur')};
+ $('jrOk').onclick=saveJ;$('jrT').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveJ()}});paint()})();
+// les jours gris : plus de pauses respiration dans le feed
+{const _sb27=staticBatch;staticBatch=function(r){const a=_sb27(r),m=meteoToday();if(m!=='pluie'&&m!=='nuages')return a;const ev=m==='pluie'?6:10,out=[];
+ a.forEach((x,i)=>{out.push(x);if(i%ev===ev-1){const si=(r*7+i)%SC9.n,[t]=SC9.L[si];out.push({id:'mt'+r+'-'+i,k:'scene',si,t,b:`<p style="font-size:17px;margin:.3em 0 0">Pause météo</p><div class="ex">Inspire 4 s, expire 6 s. Trois fois.</div>`,base:t+' — pause'})}});return out}}
+
+renderGoal();renderStudio();
 
 
 /* ===== version autonome : compte, invitation ===== */
