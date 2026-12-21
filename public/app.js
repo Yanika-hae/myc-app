@@ -1487,7 +1487,7 @@ const LG=[
 ['conf','Confidentialité',`<h4>Responsable du traitement</h4><p>La créatrice de MYC. Contact : marieyanikacharles@gmail.com</p>
 <h4>Données traitées et pourquoi</h4><ul>
 <li><b>Profil</b> (nom, pseudo, bio, photo, bannière) : personnaliser l’app. Base : exécution du service.</li>
-<li><b>Contenus personnels</b> (tempo, rituels, favoris, idées, livres, stories, défis et pitch de Présence) : faire fonctionner l’app et synchroniser tes appareils. Base : exécution du service.</li><li><b>Centres d’intérêt, langue et contenus déjà vus</b> : servent seulement à personnaliser ton feed et à ne jamais te remontrer la même chose. Restent sur ton appareil. Facultatif, modifiable dans ton profil.</li><li><b>Contenus Wikipédia</b> : des extraits d’articles de Wikipédia (licence CC BY-SA 4.0) sont inclus dans le feed, avec leur source. Dans l’application installée, de nouveaux extraits peuvent être demandés directement à Wikipédia : seule la recherche par thème est envoyée, sans tes données de compte.</li><li><b>Bien-être</b> (verres d’eau, heures de sommeil, cases cochées) et <b>genre</b> si tu le renseignes : servent seulement à adapter les conseils. Restent dans ton espace privé, ne sont jamais partagés ni analysés. Aucun suivi du cycle ni donnée médicale. Facultatif : tu peux ne rien remplir. Base : ton consentement, retirable à tout moment en effaçant ces données.</li>
+<li><b>Contenus personnels</b> (tempo, rituels, favoris, idées, livres, stories, défis et pitch de Présence) : faire fonctionner l’app et synchroniser tes appareils. Base : exécution du service.</li><li><b>Centres d’intérêt, langue et contenus déjà vus</b> : servent seulement à personnaliser ton feed et à ne jamais te remontrer la même chose. Restent sur ton appareil. Facultatif, modifiable dans ton profil.</li><li><b>Contenus Wikipédia</b> : des extraits d’articles de Wikipédia et des anecdotes de sa rubrique « Le saviez-vous ? » (licence CC BY-SA 4.0, jeu de données wikimedia/wiki-dyk) sont inclus dans le feed et dans Savoir, avec leur source. Dans l’application installée, de nouveaux extraits peuvent être demandés directement à Wikipédia : seule la recherche par thème est envoyée, sans tes données de compte.</li><li><b>Bien-être</b> (verres d’eau, heures de sommeil, cases cochées) et <b>genre</b> si tu le renseignes : servent seulement à adapter les conseils. Restent dans ton espace privé, ne sont jamais partagés ni analysés. Aucun suivi du cycle ni donnée médicale. Facultatif : tu peux ne rien remplir. Base : ton consentement, retirable à tout moment en effaçant ces données.</li>
 <li><b>Humeur</b> : peut révéler des informations sur ta santé. Elle n’est enregistrée que si tu la saisis, reste privée et peut être effacée. Base : ton consentement explicite (article 9.2.a du RGPD).</li>
 <li><b>Espace amis</b> (pseudo, bio publique, liste d’amis, messages) : mettre en relation les membres. Base : ton consentement, donné en rejoignant l’espace.</li>
 <li><b>Clé de chiffrement</b> : créée sur ton appareil et gardée dans ton espace privé, pour chiffrer tes messages.</li><li><b>Signalements</b> (texte du message signalé, auteur, date) : assurer la sécurité de l’espace. Base : intérêt légitime.</li><li><b>Compte</b> (e-mail, prénom, identifiant Google le cas échéant, dates de connexion) : te connecter et sécuriser ton compte. Le mot de passe est stocké chiffré par Firebase, MYC ne le voit jamais. Base : exécution du service.</li></ul>
@@ -2775,7 +2775,7 @@ function wkPack(){if(WK||WKload)return WKload;WKload=fetch('wiki.json').then(r=>
 const wkSlide=(th,t,x)=>({id:'w:'+t,k:'wiki',t:esc(t),b:`<p>${esc(x)}</p><div class="ex">${esc(th)} · Wikipédia (CC BY-SA)</div>`,base:t+' — '+x});
 GR.wiki=['#000','#000'];LAB.wiki='Culture';
 function pickThemes(n){const mi=myInts();const out=[];for(let i=0;i<n;i++){out.push(mi.length&&Math.random()<.75?mi[Math.random()*mi.length|0]:INTS[Math.random()*INTS.length|0])}return out}
-function freshKN(n){const mi=new Set(myInts());const pool=KN.filter(k=>k.d&&!SEEN.has('x'+kid(k))&&!USED.has('x'+kid(k)));if(!pool.length)return [];
+function freshKN(n){const mi=new Set(myInts());const pool=KN.filter(k=>k.d&&!k.dy&&!SEEN.has('x'+kid(k))&&!USED.has('x'+kid(k)));if(!pool.length)return [];
  const pref=pool.filter(k=>mi.has(k.s)),out=[];for(let i=0;i<n&&(pref.length||pool.length);i++){const a=(pref.length&&Math.random()<.75)?pref:pool;const k=a.splice(Math.random()*a.length|0,1)[0];if(!k)continue;const j=pool.indexOf(k);if(j>=0)pool.splice(j,1);out.push(xpSlide(k))}return out}
 function freshWK(n){if(!WK)return [];const out=[];for(const th of pickThemes(n*3)){if(out.length>=n)break;const arr=(WK[th]||[]).filter(([t])=>!SEEN.has('w:'+t)&&!USED.has('w:'+t));if(!arr.length)continue;const [t,x]=arr[Math.random()*arr.length|0];USED.add('w:'+t);out.push(wkSlide(th,t,x))}return out}
 async function liveWK(n){const out=[];for(const th of pickThemes(2)){const qs=WQ[th];const q=qs[Math.random()*qs.length|0];
@@ -2918,6 +2918,20 @@ function askOk(msg,ok){return new Promise(res=>{let d=$('askD');if(!d){document.
 {const f=$('pfForm');if(f&&!f.querySelector('.pfg')){const g=document.createElement('div');g.className='pfg';const pairs=[['pfLg','pfLg'],['pfN','pfN'],['pfH','pfH'],['pfSx','pfSx'],['pfB','pfB']];
  for(const [id] of pairs){const c=$(id);if(!c)continue;const l=f.querySelector('label[for="'+id+'"]')||c.previousElementSibling;const w=document.createElement('div');w.className='pff'+(id==='pfB'?' full':'');c.before(w);if(l&&l.tagName==='LABEL')w.appendChild(l);w.appendChild(c);g.appendChild(w)}
  const first=f.querySelector('.row');(first?first:f.firstChild).after(g)}}
+
+// p25 — « Le saviez-vous ? » : 2e source (anecdotes Wikipédia, CC BY-SA), feed + Savoir
+let DY=null;const DYT='Le saviez-vous ?';
+GR.dyk=['#000','#000'];LAB.dyk=DYT;
+function dySlide(x){const [t,th,lk]=x;return {id:'d:'+(lk||t.slice(0,40)),k:'dyk',t:DYT,b:`<p style="font-size:19px;line-height:1.45">${esc(t)}</p><div class="ex">${esc(lk||th)} · Wikipédia — Le saviez-vous ? (CC BY-SA)</div>`,base:DYT+' — '+t}}
+function freshDY(n){if(!DY||!DY.length)return [];const mi=new Set(myInts()),out=[];const ok=x=>{const id='d:'+(x[2]||x[0].slice(0,40));return !SEEN.has(id)&&!USED.has(id)};
+ for(let tries=0;tries<n*12&&out.length<n;tries++){const x=DY[Math.random()*DY.length|0];if(!ok(x))continue;if(mi.size&&!mi.has(x[1])&&Math.random()<.5)continue;const sl=dySlide(x);USED.add(sl.id);out.push(sl)}return out}
+const DYload=fetch('dyk.json').then(r=>r.ok?r.json():[]).then(j=>{DY=Array.isArray(j)?j:[];
+ const have=new Set(KN.map(k=>k.c)),L=DY.filter(x=>x[2]),tit=L.map(x=>x[2]);if(L.length&&!SUBJ.includes(DYT))SUBJ.push(DYT);
+ L.forEach(([t,th,c],i)=>{if(have.has(c))return;have.add(c);const w=[tit[(i+7)%tit.length],tit[(i+19)%tit.length]].filter(z=>z&&z!==c);const r=Math.floor(Math.random()*(w.length+1));const op=[...w];op.splice(r,0,c);
+  KN.push({s:DYT,c,a:'Wikipédia',src:'Wikipédia — Le saviez-vous ?, licence CC BY-SA',d:t,e:'',br:['Le saviez-vous ?','Le sujet','À retenir'],bx:[t,c,c+' : '+t],lv:1,wk:1,dy:1,x:{q:'Cette anecdote parle de…',o:op,r}})});
+ if(typeof curV!=='undefined'&&curV==='savoir')buildK()}).catch(()=>{DY=[]});
+{const _sb25=staticBatch;staticBatch=function(r){const a=_sb25(r);const ex=freshDY(5);if(!ex.length)return a;const out=[];let e=0;a.forEach((x,i)=>{out.push(x);if(i%3===2&&e<ex.length)out.push(ex[e++])});while(e<ex.length)out.push(ex[e++]);return out}}
+DYload.then(()=>{if(curV!=='savoir'&&$('feed').scrollTop<60){USED.clear();buildFeed()}});
 
 
 /* ===== version autonome : compte, invitation ===== */
