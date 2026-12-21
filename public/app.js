@@ -2421,10 +2421,10 @@ const _rp12=renderProfil;renderProfil=function(){_rp12();if(ptab==='mine'){$('pB
 $('pTabs').addEventListener('click',e=>{if(e.target.closest('[data-pt="mine"]'))mineLoad()});
 $('pBody').addEventListener('click',async e=>{const t=e.target;
  if(t.closest('[data-mnew]')){openCompo();return}
- const s=t.closest('[data-msy]');if(s){if(!confirm('Supprimer cette story ?'))return;del(s.dataset.msy);renderProfil();react?.('Story supprimée');return}
- const v=t.closest('[data-mvd]');if(v){if(!confirm('Supprimer cette vidéo du fil ?'))return;const k=v.dataset.mvd;try{await VDB.del(k)}catch(err){}
+ const s=t.closest('[data-msy]');if(s){if(!await askOk('Supprimer cette story ?'))return;del(s.dataset.msy);renderProfil();react?.('Story supprimée');return}
+ const v=t.closest('[data-mvd]');if(v){if(!await askOk('Supprimer cette vidéo du fil ?'))return;const k=v.dataset.mvd;try{await VDB.del(k)}catch(err){}
   document.querySelector(`#feed [data-uv="${CSS.escape(k)}"]`)?.remove();if(VURL[k]){URL.revokeObjectURL(VURL[k]);delete VURL[k]}MV12=MV12.filter(x=>x[0]!==k);renderProfil();react?.('Vidéo supprimée');return}
- const p=t.closest('[data-mpb]');if(p){const k=p.dataset.mpb;if(!confirm('La retirer de tes publications ?'))return;if(/^v-\d+$/.test(k))save(k,{...(items[k]||{}),s:VST[0]});else del(k);renderProfil();return}});
+ const p=t.closest('[data-mpb]');if(p){const k=p.dataset.mpb;if(!await askOk('La retirer de tes publications ?','Retirer'))return;if(/^v-\d+$/.test(k))save(k,{...(items[k]||{}),s:VST[0]});else del(k);renderProfil();return}});
 
 
 /* ===== v8 : illustrations de tutos fidèles au texte ===== */
@@ -2672,8 +2672,7 @@ try{buildFeed();renderRoutine()}catch(e){}
   w.innerHTML=s}
  function levels(){let tot=0;[...ps.children].forEach(d=>{const b=d.querySelector('b'),l=d.querySelector('.led');if(!b||!l)return;const v=parseInt(b.textContent)||0;const n=Math.min(10,Math.ceil(v/GOAL[b.id]*10));tot+=n;
   [...l.children].forEach((s,i)=>{s.className=i<n?('on'+(i>=8?' top':i>=5?' hi':'')):''});d.title=b.textContent+' / '+GOAL[b.id]});
-  const on=!!(typeof dayDoc==='function'&&dayDoc(TK).c.length);const a=$('fqAir');a.classList.toggle('on',on);$('fqAirT').textContent=on?'En direct':'Hors antenne';
-  $('fqWave').classList.toggle('play',on);$('mxSum').textContent='niveau '+Math.round(tot/40*100)+'%'}
+  $('mxSum').textContent='niveau '+Math.round(tot/40*100)+'%'}
  const _rs=renderStats;renderStats=function(){_rs.apply(this,arguments);try{levels()}catch(e){}};
  const _cf=window.renderProfile;
  wave();levels();
@@ -2762,7 +2761,7 @@ function LANG(){const m=(typeof me==='function'&&me().lg)||'auto';if(m!=='auto')
  let q=0;const R=new Set();new MutationObserver(ms=>{if(!D)return;ms.forEach(m=>{if(m.type==='characterData'){m.target.parentNode&&R.add(m.target.parentNode)}else m.addedNodes.forEach(x=>R.add(x.nodeType===1?x:(x.parentNode||document.body)))});if(q)return;q=1;requestAnimationFrame(()=>{q=0;const a=[...R];R.clear();a.forEach(x=>x.isConnected&&tr(x))})}).observe(document.body,{childList:true,subtree:true,characterData:true});
  window.__lgApply=apply;apply();
  // choix de langue dans le formulaire du profil
- const f=$('pfForm');if(f&&!$('pfLg')){f.insertAdjacentHTML('afterbegin','<label for="pfLg" class="note">Langue</label><select id="pfLg" style="margin:4px 0 8px;width:100%"><option value="auto">Auto (langue du téléphone)</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option></select>');
+ const f=$('pfForm');if(f&&!$('pfLg')){f.insertAdjacentHTML('afterbegin','<label for="pfLg" class="note">Langue</label><select id="pfLg" style="margin:4px 0 8px;width:100%"><option value="auto">Auto (téléphone)</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option></select>');
   $('pfLg').value=me().lg||'auto';$('pfLg').addEventListener('change',e=>{save('me',{...me(),lg:e.target.value});location.reload()})}}
 
 // ===== v14 : feed infini, jamais deux fois la même chose, selon tes centres d'intérêt =====
@@ -2902,6 +2901,23 @@ function kfHTML(){const ch=(k,v,l)=>`<button type="button" data-kf="${k}" data-v
     KN.push({s,c,a:'Wikipédia',src:'Wikipédia, licence CC BY-SA',d,e:e||'',br:['Définition','Pour aller plus loin','À retenir'],bx:[d,e||d,c+' : '+o+'.'],lv:2,wk:1,x:{q:'« '+c+' », c’est…',o:op,r}})})}
   if(curV==='savoir')buildK()}).catch(()=>{});
  kfLabel()})();
+
+// ===== v17 : confirmation intégrée, formulaire profil compact, « En direct » selon l'activité =====
+function askOk(msg,ok){return new Promise(res=>{let d=$('askD');if(!d){document.body.insertAdjacentHTML('beforeend','<div class="sheet" id="askD" hidden role="alertdialog" aria-modal="true" aria-labelledby="askT"><div><p id="askT" class="askt"></p><div class="row askb"><button class="btn" id="askN" type="button">Annuler</button><button class="btn main" id="askY" type="button"></button></div></div></div>');d=$('askD')}
+ $('askT').textContent=msg;$('askY').textContent=ok||'Supprimer';d.hidden=false;$('askY').focus();
+ const end=v=>{d.hidden=true;$('askY').onclick=$('askN').onclick=null;d.onclick=null;res(v)};$('askY').onclick=()=>end(true);$('askN').onclick=()=>end(false);d.onclick=e=>{if(e.target===d)end(false)}})}
+// profil : centres d'intérêt repliés
+{const f=$('pfInts');if(f&&!f.closest('details')){const dt=document.createElement('details');dt.className='pfd';dt.innerHTML='<summary>Centres d’intérêt</summary>';f.before(dt);dt.appendChild(f);f.querySelector('legend').hidden=true}}
+// « En direct » : actif dans les 2 dernières minutes, sinon « Hors antenne »
+{let lastAct=Date.now();const act=()=>{const was=Date.now()-lastAct<120000;lastAct=Date.now();if(!was)onAir()};['pointerdown','keydown','scroll','touchstart','wheel'].forEach(t=>addEventListener(t,act,{passive:true,capture:true}));
+ function onAir(){const a=$('fqAir');if(!a)return;const live=!document.hidden&&Date.now()-lastAct<120000;a.classList.toggle('on',live);$('fqAirT').textContent=live?'En direct':'Hors antenne';const w=$('fqWave');if(w)w.classList.toggle('play',live);a.title=live?'Tu es active sur MYC en ce moment':'Aucune activité depuis 2 minutes'}
+ const _rs24=renderStats;renderStats=function(){_rs24.apply(this,arguments);onAir()};
+ setInterval(onAir,15000);document.addEventListener('visibilitychange',onAir);onAir();}
+
+// formulaire profil en 2 colonnes
+{const f=$('pfForm');if(f&&!f.querySelector('.pfg')){const g=document.createElement('div');g.className='pfg';const pairs=[['pfLg','pfLg'],['pfN','pfN'],['pfH','pfH'],['pfSx','pfSx'],['pfB','pfB']];
+ for(const [id] of pairs){const c=$(id);if(!c)continue;const l=f.querySelector('label[for="'+id+'"]')||c.previousElementSibling;const w=document.createElement('div');w.className='pff'+(id==='pfB'?' full':'');c.before(w);if(l&&l.tagName==='LABEL')w.appendChild(l);w.appendChild(c);g.appendChild(w)}
+ const first=f.querySelector('.row');(first?first:f.firstChild).after(g)}}
 
 
 /* ===== version autonome : compte, invitation ===== */

@@ -875,6 +875,23 @@ body:has(#feed:not([hidden])) nav.tab a[aria-current=true] svg,body:has(#savoir:
 .kfc{flex-wrap:wrap;margin-top:6px}
 .kfc button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
 #thList [hidden]{display:none!important}
+/* v17 */
+#askD .askt{font-size:16px;margin:4px 0 14px}#askD .askb{justify-content:flex-end;gap:8px}
+#pfForm{padding:12px!important;font-size:14px}
+#pfForm input,#pfForm select,#pfForm textarea{padding:8px 10px!important;font-size:16px;margin:3px 0 6px!important;min-height:0}
+#pfForm textarea{max-height:84px}
+#pfForm .note{font-size:12px}
+#pfForm .btn{padding:8px 12px;font-size:14px;min-height:40px}
+#pfForm .chk{font-size:13px}
+#pfForm .row{gap:6px;flex-wrap:wrap}
+.pfd{margin:4px 0 8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pfd summary{cursor:pointer;font-size:13px;font-weight:700}
+.pfd .intl{max-height:150px;margin-top:8px}.pfd .intl span{padding:5px 9px;font-size:12px}
+#pfForm .pfg{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:6px}
+#pfForm .pff{display:flex;flex-direction:column;min-width:0}#pfForm .pff.full{grid-column:1/-1}
+#pfForm .pff input,#pfForm .pff select{height:38px!important;padding:4px 8px!important;margin:2px 0 0!important}
+#pfForm .pff textarea{height:56px!important;margin:2px 0 0!important}
+#pfForm .pff label,#pfForm .pff .note{font-size:11.5px!important;margin:0!important}
 
 /* écran de connexion */
 #auth{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 50% at 50% 0%,#3c096c,#000 70%);color:#fff;overflow-y:auto;display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 32px}
