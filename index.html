@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MYC</title>
+<meta name="description" content="MYC : apprendre, créer et prendre soin de soi, un peu chaque jour.">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob:; connect-src 'self' https://fr.wikipedia.org https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="auth" hidden>
+ <div class="au-card">
+  <div class="au-logo" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="64" height="64"></div>
+  <h1>MYC</h1>
+  <p class="au-sub">Apprendre, créer et prendre soin de soi, un peu chaque jour.</p>
+
+  <form id="fIn" data-v="in" hidden novalidate>
+   <label for="inE">E-mail</label><input id="inE" type="email" autocomplete="email" required>
+   <label for="inP">Mot de passe</label><input id="inP" type="password" autocomplete="current-password" required>
+   <button class="au-main" type="submit">Se connecter</button>
+   <button class="au-g" type="button" data-google="in">Continuer avec Google</button>
+   <p class="au-links"><button type="button" data-go="reset">Mot de passe oublié ?</button> · <button type="button" data-go="up">Créer un compte</button></p>
+    <button class="au-local" type="button" data-local>Continuer sans compte</button>
+   <p class="au-hint">Sans compte, tout reste sur ce téléphone. Tu pourras te connecter plus tard pour retrouver tes amis et synchroniser.</p>
+  </form>
+
+  <form id="fUp" data-v="up" hidden novalidate>
+   <label for="upN">Prénom</label><input id="upN" autocomplete="given-name" maxlength="40" required>
+   <label for="upE">E-mail</label><input id="upE" type="email" autocomplete="email" required>
+   <label for="upP">Mot de passe</label><input id="upP" type="password" autocomplete="new-password" minlength="10" required aria-describedby="upHint">
+   <p class="au-hint" id="upHint">10 caractères minimum, avec une majuscule, une minuscule et un chiffre.</p>
+   <label for="upP2">Confirmer le mot de passe</label><input id="upP2" type="password" autocomplete="new-password" required>
+   <label class="au-chk"><input type="checkbox" id="upAge"> <span>J’ai 15 ans ou plus.</span></label>
+   <label class="au-chk"><input type="checkbox" id="upOk"> <span>J’accepte les <a href="legal.html#cgu" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="legal.html#conf" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+   <button class="au-main" type="submit">Créer mon compte</button>
+   <button class="au-g" type="button" data-google="up">S’inscrire avec Google</button>
+   <p class="au-links"><button type="button" data-go="in">J’ai déjà un compte</button></p>
+  </form>
+
+  <form id="fRe" data-v="reset" hidden novalidate>
+   <p>Entre ton e-mail : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+   <label for="reE">E-mail</label><input id="reE" type="email" autocomplete="email" required>
+   <button class="au-main" type="submit">Envoyer le lien</button>
+   <p class="au-links"><button type="button" data-go="in">Retour</button></p>
+  </form>
+
+  <div data-v="verify" hidden>
+   <p>Un e-mail de confirmation a été envoyé à <b id="veMail"></b>. Clique sur le lien qu’il contient, puis reviens ici.</p>
+   <button class="au-main" type="button" id="veDone">J’ai confirmé mon e-mail</button>
+   <p class="au-links"><button type="button" id="veAgain">Renvoyer l’e-mail</button> · <button type="button" id="veOut">Changer de compte</button></p>
+  </div>
+
+  <div data-v="cfg" hidden><p>MYC n’est pas encore configurée : renseigne les clés Firebase dans <code>config.js</code> (voir le README).</p></div>
+
+  <p id="auMsg" role="alert" aria-live="assertive"></p>
+  <p class="au-legal"><a href="legal.html" target="_blank" rel="noopener">Informations légales</a></p>
+ </div>
+</div>
+
+<div id="splash" aria-hidden="true"><span class="face kani" style="width:110px;height:132px;flex:none"></span><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0b0a0c"/><rect x="18" y="8" width="12" height="21" rx="6" fill="#9d4edd"/><rect x="20.5" y="11" width="3" height="9" rx="1.5" fill="#e0aaff"/><path d="M13 23a11 11 0 0022 0M24 34v6M18 40h12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>MYC</b></div>
+<header class="top" id="topTabs"><a href="#feed" id="tFeed">Découvrir</a><a href="#savoir" id="tSav">Savoir</a><a href="#routine" id="tRoutine">Aujourd'hui</a></header>
+<main>
+ <section class="view" id="feed" aria-label="Découvrir"></section>
+
+ <section class="view" id="savoir" hidden style="overflow:hidden">
+  <div id="kfeed" class="kfeed"></div>
+  <div class="kbar"><button class="kth" id="kTheme" aria-haspopup="dialog">Tous les thèmes ▾</button><button class="btn main" id="kTest">QCM rapide</button></div>
+ </section>
+ <section class="view" id="routine" hidden><div class="pad" style="padding-top:64px">
+  <div class="hero"><span class="face kani bounce" style="width:104px;height:124px;flex:none" role="img" aria-label="Mascotte"></span><div class="bubble" id="say">Bonjour ! Ton tempo du jour est prêt.</div></div>
+  <div class="stats"><div><b id="sStreak">0</b><span>jours d'affilée</span></div><div><b id="sToday">0/6</b><span>tempo</span></div><div><b id="sImpro">0</b><span>impros</span></div><div><b id="sSport">0</b><span>séances</span></div></div>
+  <div class="week" id="week"></div>
+  <h2 style="margin-top:20px">Mon tempo du matin<span data-ii="On ne saute jamais, on réduit. Jamais deux jours ratés de suite."></span></h2>
+  <div class="seg" role="group" aria-label="Version"><button id="mFull" aria-pressed="true">Complète · 75 min</button><button id="mMin" aria-pressed="false">Minimale · 10 min</button></div>
+  <div class="card" style="margin-top:12px" id="rList"></div>
+  <h2 style="margin-top:26px">Mon humeur<span data-ii="Si une émotion lourde dure, parles-en à un proche ou à un professionnel. En France, le 3114 répond 24 h/24."></span></h2>
+  <div class="card">
+   <div class="emos" id="emoBtns" role="group" aria-label="Émotion du moment"></div>
+   <label for="emoInt" class="note" style="display:block;margin-top:10px">Intensité : <b id="emoIntV">3/5</b></label>
+   <input type="range" id="emoInt" min="1" max="5" step="1" style="padding:0;min-height:32px;accent-color:var(--pink)">
+   <div id="emoTips"></div>
+   <div class="eweek" id="emoWeek" aria-label="Humeur des 7 derniers jours"></div>
+   <div class="row" style="margin-top:12px;align-items:center"><div class="breath" id="breath"><span id="breathL">Prête ?</span></div><button class="btn main" id="breathGo">Respirer 3 min</button></div>
+  </div>
+  <h2 style="margin-top:26px">Mes rituels <span class="note" id="habSum"></span></h2>
+  <div id="habList"></div>
+  <form id="habForm" class="card">
+   <label for="habN"><b>Nouveau rituel</b></label><button type="button" class="ii" id="habIdeas" aria-expanded="false" aria-controls="habSug" aria-label="Idées de rituels">i</button><input id="habN" required placeholder="Ex. : lire 10 pages" style="margin:6px 0 8px">
+   <input id="habC" placeholder="Quand ? ex. après le café" aria-label="Quand (après quel rituel existant)" style="margin:4px 0 8px">
+   <input id="habM" placeholder="Version minimale, ex. 1 page" aria-label="Version minimale" style="margin:4px 0 10px">
+   <button class="btn main" type="submit">Ajouter</button>
+   <div class="row" id="habSug" hidden style="margin-top:10px"></div>
+  </form>
+  <h2 style="margin-top:26px">Énergie du jour<span data-ii="Séance variée chaque jour : 40 s d'effort, 20 s de repos, 3 tours. Douleur ou problème de santé : avis médical d'abord."></span> <b class="note" id="sesDone"></b></h2>
+  <div id="sesList"></div>
+  <button class="btn main" id="sesGo" style="width:100%;margin-top:8px">Lancer la séance guidée</button>
+ </div></section>
+
+ <section class="view" id="impro" hidden><div class="pad">
+  <h2 style="text-align:center">Impro</h2>
+  <p class="note" style="text-align:center" id="iCat">Tire un sujet, respire, lance-toi.</p>
+  <p class="topic" id="topic">—</p>
+  <p style="text-align:center"><span class="tag" id="constraint">Contrainte : aucune</span></p>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="var(--pink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg><div class="timer" id="clock" aria-live="polite">1:00</div></div>
+  <div class="row" style="justify-content:center">
+   <button class="btn main" id="draw">Tirer un sujet</button>
+   <select id="dur" aria-label="Durée" style="width:auto"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="120">2 min</option></select>
+   <button class="btn" id="go">Démarrer</button><button class="btn" id="done">J'ai fini</button>
+  </div>
+  <h3 style="margin-top:22px">Compteur de tics<span data-ii="Parle dans le micro : les « euh », « du coup »… se comptent tout seuls (approximatif). Sinon, tape sur les boutons."></span></h3>
+  <p class="note" id="micNote"></p>
+  <button class="btn" id="mic" hidden>🎙 Écouter</button>
+  <div class="transcript" id="trans" aria-live="polite"></div>
+  <div class="tics" id="ticBtns"></div>
+  <h3 style="margin-top:22px">Mes dernières impros</h3>
+  <div id="improLog" class="note">Aucune pour l'instant.</div>
+ </div></section>
+
+ <section class="view" id="studio" hidden><div class="pad st">
+  <div class="shead"><h2>Studio</h2><div class="pills" role="group" aria-label="Studio"><button id="sbV" aria-pressed="true">Vidéos</button><button id="sbP" aria-pressed="false">Podcast</button></div></div>
+  <div id="stV">
+   <div class="kpis" id="kpis"></div>
+   <div class="sec"><h3>Tendances<span data-ii="Idées tirées de l'actualité, adaptées à chaque réseau."></span></h3><button class="lnk" id="gGo">Actualiser</button></div>
+   <p class="note" id="gNote" style="margin:-4px 0 8px"></p>
+   <div class="car" id="freshList"></div>
+   <div class="sec"><h3>Mon tableau <span class="note" id="vCount"></span></h3><button class="lnk" id="addIdea">+ Idée</button></div>
+   <form id="ideaForm" class="card" hidden><input id="iT" required placeholder="Titre de l’idée" aria-label="Titre de l’idée"><input id="iTh" list="thDL" placeholder="Thème (existant ou nouveau)" aria-label="Thème"><datalist id="thDL"></datalist><select id="iF" aria-label="Format"><option>Studio face caméra</option><option>Récit</option><option>Vlog</option><option>Carrousel</option><option>Duo FR/EN</option><option>Micro-trottoir</option><option>Podcast</option></select><button class="btn main" type="submit">Ajouter au tableau</button></form>
+   <form id="themeForm" class="card" hidden><input id="tN" required placeholder="Nom du nouveau thème" aria-label="Nom du nouveau thème"><button class="btn main" type="submit">Créer le thème</button></form>
+   <div class="row fbar"><input id="fQ" type="search" placeholder="Rechercher" aria-label="Rechercher une idée"><select id="fSrc" aria-label="Source"><option value="">Toutes</option><option value="u">Mes idées</option><option value="g">Tendances</option><option value="b">De base</option></select><select id="fSt" aria-label="Statut"><option value="">Tous statuts</option><option>À tourner</option><option>Tournée</option><option>Publiée</option></select></div>
+   <div class="chips scroll" id="fPil"></div>
+   <div class="board" id="vidList"></div>
+  </div>
+  <div id="stP" hidden>
+   <form id="pForm" class="newep">
+    <input id="pTitle" required placeholder="Nouvel épisode : titre ou sujet" aria-label="Sujet de l'épisode">
+    <button class="btn main" type="submit" aria-label="Ajouter l'épisode">Ajouter</button>
+    <details style="width:100%"><summary class="note">Ajouter mon angle ou mes questions</summary><textarea id="pAngle" rows="2" style="margin-top:6px" aria-label="Angle ou questions"></textarea></details>
+   </form>
+   <div id="pList"></div>
+   <div class="card" id="rBox" hidden>
+    <h3><span id="rTitle">—</span><span data-ii="Notes et points clés, avec les sources trouvées en ligne. Vérifie toujours les sources."></span></h3>
+    <p class="note" id="rNote"></p>
+    <div class="row"><button class="btn main" id="rGo">Lancer la recherche</button><button class="btn" id="rStop" hidden>Arrêter</button></div>
+    <div class="res" id="rOut" style="margin-top:12px"></div>
+    <div id="rSrc" class="note" style="margin-top:8px"></div>
+   </div>
+  </div>
+ </div></section>
+
+ <section class="view" id="profil" hidden>
+  <div class="cover" id="cover"><button class="cvb" id="cvBtn" aria-label="Changer la bannière" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><div class="phmenu cvmenu" id="cvMenu" role="menu" hidden><label for="cvPh" role="menuitem">Importer une image</label><input type="file" id="cvPh" accept="image/*" class="sr"><div class="cvsw" id="cvSw" role="group" aria-label="Fonds prêts"></div><button type="button" role="menuitem" id="cvReset">Bannière par défaut</button></div></div>
+  <div class="pad pf">
+   <div class="pfTop"><div class="avw"><button class="pring" id="pfStory" aria-label="Voir ma story du jour"><span class="me"></span></button><button class="camb" id="pfCam" aria-label="Photo de profil" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><div class="phmenu" id="phMenu" role="menu" hidden><label for="pfPh2" role="menuitem">Importer une photo</label><input type="file" id="pfPh2" accept="image/*" class="sr"><button type="button" role="menuitem" id="phDel">Supprimer la photo</button></div></div><div class="pfBtns"><button class="btn" id="pfEdit">Modifier le profil</button><button class="btn" id="pfShare" aria-label="Copier ma bio">Copier la bio</button></div></div>
+   <h2 id="pfName"></h2><p class="handle" id="pfHandle"></p>
+   <p class="bio" id="pfBio"></p>
+   <form id="pfForm" class="card" hidden><div class="row"><div class="pfPrev" id="pfPrev" hidden></div><label class="btn" for="pfPh" style="display:inline-flex;align-items:center">Changer la photo</label><input type="file" id="pfPh" accept="image/*" class="sr"><button type="button" class="btn" id="pfPhDel" hidden>Retirer la photo</button></div><label for="pfN" class="note">Nom</label><input id="pfN" style="margin:4px 0 8px"><label for="pfH" class="note">Pseudo</label><input id="pfH" style="margin:4px 0 8px" autocapitalize="off"><label for="pfB" class="note">Bio</label><textarea id="pfB" rows="3" style="margin:4px 0 8px"></textarea><button class="btn main" type="submit">Enregistrer</button></form>
+   <div class="pstats"><div><b id="pStreak">0</b><span>série</span></div><div><b id="pSaved">0</b><span>favoris</span></div><div><b id="pKnow">0</b><span>retenus</span></div><div><b id="pQuiz">–</b><span>QCM</span></div><div hidden><b id="pBooks">0</b><b id="pVids">0</b></div></div>
+   <div class="hl scroll" id="hl"></div>
+   <div class="sec"><h3>Badges</h3><span class="note" id="bdgN"></span></div>
+   <div class="badges scroll" id="badges"></div>
+   <div class="ptabs2" role="tablist" aria-label="Profil" id="pTabs"></div>
+   <div id="pBody"></div>
+  </div>
+ </section>
+</main>
+
+<div class="sheet" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="qzT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="qzT" style="margin:0">Teste-toi</h3><button class="btn" id="qzX">Fermer</button></div>
+ <p class="note" id="qzP"></p><p class="topic" id="qzQ" style="text-align:left;font-size:22px"></p>
+ <div id="qzO" class="qopts"></div><p id="qzE"></p><button class="btn main" id="qzN" hidden>Question suivante</button><p class="note" id="qzMore"></p>
+</div></div>
+<div class="sheet" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="plN"><div style="text-align:center">
+ <div class="row" style="justify-content:space-between"><span class="note" id="plPh"></span><button class="btn" id="plX">Fermer</button></div>
+ <h2 id="plN"></h2><div id="plFig" style="max-width:320px;margin:0 auto"></div>
+ <div class="timer" id="plT">40</div><p class="note" id="plCue"></p><p class="note" id="plNext"></p>
+ <div class="row" style="justify-content:center"><button class="btn main" id="plGo">Pause</button><button class="btn" id="plSkip">Passer</button></div>
+</div></div>
+<div id="buddy" class="buddy" aria-live="polite"><span class="face kani" role="img" aria-label="Mascotte"></span><span class="bb" id="buddyB">Coucou !</span></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div>
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><span class="tag" id="shK"></span><button class="btn" id="shX">Fermer</button></div>
+ <h2 id="shT" style="margin-top:8px"></h2>
+ <div id="shBase" class="note"></div>
+ <div class="row" style="margin:12px 0"><button class="btn main" id="shGo">Préparer la fiche vidéo 1–2 min</button><button class="btn" id="shCopy" hidden>Copier la fiche</button><button class="btn" id="shStop" hidden>Arrêter</button></div>
+ <div class="res" id="shOut"></div>
+ <div class="note" id="shSrc" style="margin-top:10px"></div>
+</div></div>
+<div id="story" hidden role="dialog" aria-modal="true" aria-label="Story du jour">
+ <div class="sbars" id="sBars"></div>
+ <div class="sthd"><span class="me" style="width:34px;height:34px;flex:none"></span><b></b><span>aujourd'hui</span><button id="sAdd" aria-label="Créer une story">＋</button><button id="sDel" hidden aria-label="Supprimer cette story">🗑</button><button id="sX" aria-label="Fermer la story">✕</button></div>
+ <div class="sbody" id="sBody"></div>
+ <button class="snav prev" id="sPrev" aria-label="Story précédente"></button><button class="snav next" id="sNext" aria-label="Story suivante"></button>
+</div>
+<div class="sheet" id="compo" hidden role="dialog" aria-modal="true" aria-labelledby="cpT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="cpT" style="margin:0">Nouvelle story</h3><button class="btn" id="cpX">Fermer</button></div>
+ <div class="cprev" id="cpPrev"><span id="cpPT">Ton texte ici</span></div>
+ <textarea id="cpTxt" rows="2" maxlength="160" placeholder="Écris quelque chose…" aria-label="Texte de la story"></textarea>
+ <div class="row" id="cpBg" role="group" aria-label="Fond"></div>
+ <div class="row"><label class="btn" for="cpPh" style="display:inline-flex;align-items:center">Ajouter une photo</label><input type="file" id="cpPh" accept="image/*" class="sr"><button class="btn" id="cpPhX" hidden>Retirer</button><button class="btn main" id="cpGo" style="margin-left:auto">Partager</button></div>
+ <p class="note">Ta story reste 24 h.</p>
+</div></div>
+<div class="sheet" id="shr" hidden role="dialog" aria-modal="true" aria-labelledby="shrT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="shrT" style="margin:0">Partager</h3><button class="btn" id="shrX">Fermer</button></div>
+ <p class="shp" id="shP"></p>
+ <div class="shg">
+  <button class="shb" id="shrCopy"><b>Copier</b><span>le texte</span></button>
+  <a class="shb" id="shWa" target="_blank" rel="noopener"><b>WhatsApp</b><span>envoyer</span></a>
+  <a class="shb" id="shX2" target="_blank" rel="noopener"><b>X</b><span>publier</span></a>
+  <a class="shb" id="shMail" target="_blank" rel="noopener"><b>E-mail</b><span>ouvrir</span></a>
+ </div>
+ <div id="shFr"></div>
+ <p class="note" id="shN" aria-live="polite"></p>
+</div></div>
+
+<div class="sheet" id="bk" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div>
+ <div class="row" style="justify-content:space-between"><span class="note">Fiche du livre</span><button class="btn" id="bkX">Fermer</button></div>
+ <div class="bkh"><div class="bkc" id="bkC"></div><div><h3 id="bkT"></h3><p class="note" id="bkA"></p><div class="seg" id="bkS" role="group" aria-label="Statut"></div></div></div>
+ <p id="bkR" class="bkr"></p>
+ <p class="note" id="bkW"></p>
+ <h4>Acheter</h4><div class="lnks" id="bkBuy"></div>
+ <h4>Lire en ligne ou emprunter</h4><div class="lnks" id="bkRead"></div>
+ <div class="row" style="margin-top:14px"><label class="btn" for="bkPh" style="display:inline-flex;align-items:center">Ma photo de couverture</label><input type="file" id="bkPh" accept="image/*" class="sr"><button class="btn" id="bkPhX" hidden>Retirer la photo</button><button class="btn" id="bkSh">Partager</button><button class="btn" id="bkDel" hidden>Supprimer</button></div>
+ <p class="note">Liens vers des sites externes : MYC ne touche aucune commission.</p>
+</div></div>
+
+<div class="sheet" id="soc" hidden role="dialog" aria-modal="true" aria-labelledby="socT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="socT" style="margin:0">Amis</h3><button class="btn" id="socX">Fermer</button></div>
+ <div class="pills stabs" role="tablist" aria-label="Espace social"><button role="tab" data-st="amis" aria-selected="true">Amis</button><button role="tab" data-st="msg" aria-selected="false">Messages <i id="socBadge" hidden></i></button><button role="tab" data-st="cpt" aria-selected="false">Compte</button></div>
+ <div id="socB"></div>
+</div></div>
+
+<div class="sheet" id="legal" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="lgT" style="margin:0">Informations légales</h3><button class="btn" id="lgX">Fermer</button></div>
+ <div class="chips scroll" id="lgTabs" role="tablist" aria-label="Documents"></div>
+ <article class="lgdoc" id="lgB"></article>
+</div></div>
+<div class="sheet" id="rg" hidden role="dialog" aria-modal="true" aria-labelledby="rgT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="rgT" style="margin:0">Robert Greene</h3><button class="btn" id="rgX">Fermer</button></div>
+ <div id="rgB"></div>
+</div></div>
+
+<div class="sheet" id="wel" hidden role="dialog" aria-modal="true" aria-labelledby="welT"><div>
+ <div class="welh"><span class="face kani" style="width:96px;height:114px;flex:none" role="img" aria-label="Mascotte de MYC"></span><div><h3 id="welT" style="margin:0">Bienvenue sur MYC</h3><p class="note">Apprendre, créer et prendre soin de soi, un peu chaque jour.</p></div></div>
+ <ul class="welp"><li>Vidéos et tutos d’une minute, cartes de savoir, culture du jour</li><li>Tempo, humeur, rituels et énergie</li><li>Studio de création, livres, tenues, amis et messages chiffrés</li></ul>
+ <form id="welF"><label for="welN"><b>Ton prénom</b> <span class="note">(facultatif)</span></label><input id="welN" maxlength="30" autocomplete="given-name" style="margin:6px 0 10px">
+  <label class="chk"><input type="checkbox" id="welAge" required> <span>J’ai 15 ans ou plus.</span></label>
+  <label class="chk"><input type="checkbox" id="welOk" required> <span>J’ai lu et j’accepte les <button type="button" class="lnk" data-lg="cgu">conditions d’utilisation</button> et la <button type="button" class="lnk" data-lg="conf">politique de confidentialité</button>.</span></label>
+  <button class="btn main" type="submit" style="width:100%;margin-top:6px">Commencer</button></form>
+</div></div>
+
+<div id="tipbox" hidden role="tooltip"></div>
+<div class="sheet" id="themes" hidden role="dialog" aria-modal="true" aria-labelledby="thT"><div>
+ <div class="row" style="justify-content:space-between"><h3 id="thT" style="margin:0">Thèmes</h3><button class="btn" id="thX">Fermer</button></div>
+ <input id="thQ" type="search" placeholder="Rechercher un thème" aria-label="Rechercher un thème" style="margin-top:10px">
+ <div class="chips" id="thSort" style="margin-top:10px" role="group" aria-label="Trier"><button data-so="az">A → Z</button><button data-so="n">Plus de cartes</button><button data-so="new">À découvrir</button></div>
+ <p class="note" style="margin:12px 0 0">Format</p><div class="chips" id="fmtSort" role="group" aria-label="Format des cartes" style="flex-wrap:wrap;margin-top:6px"></div><p class="note" style="margin:8px 0 0">Thème</p><div class="thgrid" id="thList"></div>
+</div></div>
+<nav class="tab" aria-label="Navigation">
+ <a href="#feed" data-n="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/></svg>Accueil</a>
+ <a href="#routine" data-n="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Tempo</a>
+ <a href="#impro" data-n="impro" aria-label="Impro"><span class="plus"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0b0a0c"/><rect x="18" y="8" width="12" height="21" rx="6" fill="#9d4edd"/><rect x="20.5" y="11" width="3" height="9" rx="1.5" fill="#e0aaff"/><path d="M13 23a11 11 0 0022 0M24 34v6M18 40h12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span></a>
+ <a href="#studio" data-n="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l3-4h4l-3 4M10 7l3-4h4l-3 4M10 11v6l5-3z"/></svg>Studio</a>
+ <a href="#profil" data-n="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</a>
+</nav>
+
+
+
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
